@@ -19,6 +19,7 @@ import {
   Wrench,
   Mail,
   Flame,
+  BookOpen,
 } from "lucide-react";
 
 export function Navbar() {
@@ -234,6 +235,16 @@ export function Navbar() {
           </div>
 
           <Link
+            href="/book"
+            className="bg-clip-text text-transparent bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] dark:from-[#b52bff] dark:to-[#00f0ff] opacity-85 hover:opacity-100 transition-all duration-300 flex items-center gap-1.5"
+          >
+            <span>Book</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-blue-500/10 dark:bg-purple-500/20 text-[#2563eb] dark:text-[#00f0ff] border border-blue-500/20 dark:border-[#b52bff]/30">
+              NEW
+            </span>
+          </Link>
+
+          <Link
             href="/about"
             className="bg-clip-text text-transparent bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] dark:from-[#b52bff] dark:to-[#00f0ff] opacity-80 hover:opacity-100 transition-all duration-300"
           >
@@ -309,6 +320,20 @@ export function Navbar() {
                 ))}
               </div>
             </div>
+
+            <Link
+              href="/book"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            >
+              <span className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#2563eb] dark:text-[#00f0ff]" />
+                The AI-Augmented SDLC Book
+              </span>
+              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-blue-500/10 dark:bg-purple-500/20 text-[#2563eb] dark:text-[#00f0ff] border border-blue-500/20 dark:border-[#b52bff]/30">
+                NEW
+              </span>
+            </Link>
 
             <Link
               href="/about"

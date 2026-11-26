@@ -2,18 +2,33 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react"; // Importing ExternalLink icon
+import { ArrowRight, ExternalLink } from "lucide-react";
 
 interface ClientStoryCardProps {
   title: string;
   link: string;
+  linkLabel?: string;
+  secondaryLink?: string;
+  secondaryLabel?: string;
   problem: string;
   solution: string;
   results: string;
-  idx: number; // For stagger animation
+  idx: number;
 }
 
-export const ClientStoryCard = ({ title, link, problem, solution, results, idx }: ClientStoryCardProps) => {
+export const ClientStoryCard = ({
+  title,
+  link,
+  linkLabel,
+  secondaryLink,
+  secondaryLabel,
+  problem,
+  solution,
+  results,
+  idx,
+}: ClientStoryCardProps) => {
+  const isInternalPrimary = link.startsWith("/");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -24,14 +39,43 @@ export const ClientStoryCard = ({ title, link, problem, solution, results, idx }
     >
       <h3 className="text-2xl font-bold mb-4">{title}</h3>
       <p className="text-muted-foreground flex-grow mb-4">
-        <strong>The Problem:</strong> {problem}<br/><br/>
-        <strong>Our Solution:</strong> {solution}<br/><br/>
+        <strong>The Problem:</strong> {problem}
+        <br />
+        <br />
+        <strong>Our Solution:</strong> {solution}
+        <br />
+        <br />
         <strong>The Results:</strong> {results}
       </p>
-      {link && (
-        <Link href={link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center text-[#2563eb] dark:text-[#00f0ff] hover:underline font-semibold">
-          View Project <ExternalLink className="w-4 h-4 ml-2" />
-        </Link>
+      {(link || secondaryLink) && (
+        <div className="mt-auto flex flex-wrap items-center gap-4">
+          {link && (
+            <Link
+              href={link}
+              target={isInternalPrimary ? undefined : "_blank"}
+              rel={isInternalPrimary ? undefined : "noopener noreferrer"}
+              className="inline-flex items-center text-[#2563eb] dark:text-[#00f0ff] hover:underline font-semibold"
+            >
+              {linkLabel || "View Project"}
+              {isInternalPrimary ? (
+                <ArrowRight className="w-4 h-4 ml-1.5" />
+              ) : (
+                <ExternalLink className="w-4 h-4 ml-2" />
+              )}
+            </Link>
+          )}
+          {secondaryLink && (
+            <a
+              href={secondaryLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center text-[#2563eb] dark:text-[#00f0ff] hover:underline font-semibold"
+            >
+              {secondaryLabel || "Live App"}
+              <ExternalLink className="w-4 h-4 ml-1.5" />
+            </a>
+          )}
+        </div>
       )}
     </motion.div>
   );

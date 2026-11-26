@@ -115,7 +115,7 @@ const socialLinks = [
   },
   {
     label: "Discord",
-    href: "https://discord.com/channels/1339157813448020058/1575507376445063258",
+    href: "https://discord.gg/SCXmnXCQt",
     icon: DiscordIcon,
   },
 ];
@@ -161,74 +161,136 @@ export function Footer() {
             <h4 className="font-semibold text-sm uppercase tracking-wider text-[#2563eb] dark:text-[#00f0ff]">
               Navigation &amp; Tools
             </h4>
-            <ul className="space-y-1.5 text-sm opacity-80">
+            <ul className="space-y-1.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-[#00f0ff] transition-colors">
+                <Link
+                  href="/"
+                  className="font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors"
+                >
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#00f0ff] transition-colors">
-                  About Us &amp; Leadership
+                <Link
+                  href="/about"
+                  className="font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors"
+                >
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#00f0ff] transition-colors">
+                <Link
+                  href="/book"
+                  className="font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                >
+                  The AI-Augmented SDLC{" "}
+                  <span className="text-[10px] px-1.5 py-0.5 bg-blue-500/10 dark:bg-purple-500/20 text-[#2563eb] dark:text-[#00f0ff] rounded font-bold">
+                    BOOK
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors"
+                >
                   Contact &amp; Enquiries
                 </Link>
               </li>
-              <li>
-                <Link href="/aeo-scanner" className="hover:text-[#00f0ff] transition-colors flex items-center gap-1.5 justify-center sm:justify-start text-[#2563eb] dark:text-[#00f0ff] font-medium">
-                  AEO &amp; LLM Scanner <span className="text-[10px] px-1 py-0.2 bg-blue-500/10 dark:bg-purple-500/20 rounded font-bold">AI</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/health-check" className="hover:text-[#00f0ff] transition-colors flex items-center gap-1.5 justify-center sm:justify-start text-[#2563eb] dark:text-[#00f0ff] font-medium">
-                  Website Health Audit <span className="text-[10px] px-1 py-0.2 bg-teal-500/10 dark:bg-emerald-500/20 rounded font-bold">HEALTH</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/vulnerability-check" className="hover:text-[#00f0ff] transition-colors flex items-center gap-1.5 justify-center sm:justify-start text-[#2563eb] dark:text-[#00f0ff] font-medium">
-                  Vulnerability Check <span className="text-[10px] px-1 py-0.2 bg-emerald-500/10 dark:bg-cyan-500/20 rounded font-bold">CVE</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/cve-tracker" className="hover:text-[#00f0ff] transition-colors flex items-center gap-1.5 justify-center sm:justify-start text-[#2563eb] dark:text-[#00f0ff] font-medium">
-                  Top 10 CVE Tracker <span className="text-[10px] px-1 py-0.2 bg-red-500/10 dark:bg-rose-500/20 text-red-600 dark:text-rose-400 rounded font-bold">LIVE</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/owasp-check" className="hover:text-[#00f0ff] transition-colors flex items-center gap-1.5 justify-center sm:justify-start text-[#2563eb] dark:text-[#00f0ff] font-medium">
-                  OWASP Top 10 Audit <span className="text-[10px] px-1 py-0.2 bg-purple-500/10 dark:bg-purple-500/20 rounded font-bold">2026</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/email-analysis" className="hover:text-[#00f0ff] transition-colors flex items-center gap-1.5 justify-center sm:justify-start text-[#2563eb] dark:text-[#00f0ff] font-medium">
-                  Email Phishing Analysis <span className="text-[10px] px-1 py-0.2 bg-red-500/10 dark:bg-rose-500/20 rounded font-bold">SECURITY</span>
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cankalsoftware/Google-Scrape"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#00f0ff] transition-colors flex items-center gap-1.5 justify-center sm:justify-start text-xs opacity-80"
-                >
-                  Google Scrape App <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <Link href="/#portfolio" className="hover:text-[#00f0ff] transition-colors">
-                  SaaS Portfolio
-                </Link>
+              <li className="pt-1.5">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-foreground/60">
+                  Tools
+                </span>
+                <ul className="mt-1.5 space-y-1.5 sm:pl-3.5 sm:border-l sm:border-black/10 dark:sm:border-white/10">
+                  <li>
+                    <Link
+                      href="/aeo-scanner"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      AEO &amp; LLM Scanner{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-blue-500/10 dark:bg-purple-500/20 text-[#2563eb] dark:text-[#00f0ff] rounded font-bold">
+                        AI
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/health-check"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      Website Health Audit{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-teal-500/10 dark:bg-emerald-500/20 text-teal-700 dark:text-emerald-400 rounded font-bold">
+                        HEALTH
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/vulnerability-check"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      Vulnerability Check{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/10 dark:bg-cyan-500/20 text-emerald-700 dark:text-[#00f0ff] rounded font-bold">
+                        CVE
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/cve-tracker"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      Top 10 CVE Tracker{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-red-500/10 dark:bg-rose-500/20 text-red-600 dark:text-rose-400 rounded font-bold">
+                        LIVE
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/owasp-check"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      OWASP Top 10 Audit{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-purple-500/10 dark:bg-purple-500/20 text-[#9333ea] dark:text-[#00f0ff] rounded font-bold">
+                        2026
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/email-analysis"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      Email Phishing Analysis{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-red-500/10 dark:bg-rose-500/20 text-red-600 dark:text-rose-400 rounded font-bold">
+                        SECURITY
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/cankalsoftware/Google-Scrape"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      Google Scrape App{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-amber-500/10 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 rounded font-bold">
+                        OPEN SOURCE
+                      </span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </li>
+                </ul>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Leadership & Ecosystem */}
+          {/* Col 3: Founder & Platforms */}
           <div className="text-center sm:text-left space-y-2">
             <h4 className="font-semibold text-sm uppercase tracking-wider text-[#2563eb] dark:text-[#00f0ff]">
-              Leadership &amp; Platforms
+              Founder &amp; Platforms
             </h4>
             <ul className="space-y-1.5 text-sm opacity-80">
               <li>
@@ -259,16 +321,6 @@ export function Footer() {
                   className="hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5"
                 >
                   Evacuation App <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/company/cankal_software"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5"
-                >
-                  <LinkedinIcon className="w-3.5 h-3.5" /> Company LinkedIn <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
             </ul>

@@ -116,7 +116,7 @@ const jsonLd = {
         jobTitle: "Founder & Principal AI Architect",
         sameAs: [
           "https://alicankal.com",
-          "https://linkedin.com/company/cankal_software",
+          "https://www.linkedin.com/in/alicankal",
         ],
       },
       address: {
@@ -143,7 +143,7 @@ const jsonLd = {
         contactType: "customer service",
       },
       sameAs: [
-        "https://linkedin.com/company/cankal_software",
+        "https://www.linkedin.com/company/cankal_software",
         "https://alicankal.com",
       ],
     },
@@ -174,6 +174,7 @@ export default async function RootLayout({
       <head>
         <script
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -191,6 +192,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>

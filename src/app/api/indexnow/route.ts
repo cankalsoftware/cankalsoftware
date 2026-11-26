@@ -7,6 +7,7 @@ const KEY_LOCATION = `https://${HOST}/${INDEXNOW_KEY}.txt`;
 export const SITE_URLS = [
   `https://${HOST}`,
   `https://${HOST}/about`,
+  `https://${HOST}/book`,
   `https://${HOST}/contact`,
   `https://${HOST}/aeo-scanner`,
   `https://${HOST}/health-check`,

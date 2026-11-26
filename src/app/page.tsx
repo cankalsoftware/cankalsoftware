@@ -25,6 +25,7 @@ import {
   Globe2,
   Sparkles,
   HelpCircle,
+  BookOpen,
 } from "lucide-react";
 
 export default function Home() {
@@ -77,11 +78,14 @@ export default function Home() {
       results: "Increased online enquiries by 50% and enhanced corporate brand credibility.",
     },
     {
-      title: "Dardayim",
-      link: "https://dardayim.com",
-      problem: "Need for a robust e-commerce platform to sell handmade goods online.",
-      solution: "Built a secure, scalable e-commerce platform with automated payment gateways and inventory.",
-      results: "Achieved a 40% increase in sales within 6 months and expanded customer reach globally.",
+      title: "WalnutIQ & Pinarlik.com",
+      link: "/book",
+      linkLabel: "Book Case Study",
+      secondaryLink: "https://pinarlik.com",
+      secondaryLabel: "pinarlik.com",
+      problem: "Walnut growers and wholesalers needed an integrated mobile and web system to manage orchard operations, seasonal tree care, yield estimation, harvest logistics, and wholesale trade.",
+      solution: "Built the WalnutIQ mobile app and its companion web platform (pinarlik.com) end to end across all 12 SDLC stages as the dual live case study for The AI-Augmented SDLC.",
+      results: "Delivers connected mobile and web orchard workflows whilst serving as a real-world living reference architecture for readers of The AI-Augmented SDLC.",
     },
     {
       title: "Ali Cankal",
@@ -303,6 +307,35 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* Book Blueprint Spotlight Banner */}
+          <div className="mb-16 p-6 rounded-3xl glass border border-purple-500/20 dark:border-[#00f0ff]/30 bg-gradient-to-r from-purple-500/5 via-blue-500/5 to-cyan-500/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#b52bff] to-[#00f0ff] flex items-center justify-center text-white shrink-0 shadow-lg shadow-purple-500/20">
+                <BookOpen className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="font-bold text-base md:text-lg">
+                    New Book: The AI-Augmented SDLC
+                  </h4>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-[#2563eb] dark:text-[#00f0ff] border border-blue-500/30">
+                    NEW BOOK
+                  </span>
+                </div>
+                <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+                  From classical engineering foundations to agentic software delivery—featuring the WalnutIQ and pinarlik.com living case studies.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/book"
+              className="px-5 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] dark:bg-gradient-to-r dark:from-[#b52bff] dark:to-[#00f0ff] dark:hover:opacity-90 text-white font-semibold text-xs transition-all shadow-md flex items-center gap-1.5 shrink-0"
+            >
+              <span>Explore the Book</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {/* Case Study 1 */}
             <motion.div
@@ -439,6 +472,9 @@ export default function Home() {
                 key={project.title}
                 title={project.title}
                 link={project.link}
+                linkLabel={project.linkLabel}
+                secondaryLink={project.secondaryLink}
+                secondaryLabel={project.secondaryLabel}
                 problem={project.problem}
                 solution={project.solution}
                 results={project.results}
@@ -532,9 +568,8 @@ export default function Home() {
                   >
                     <span className="font-bold text-base md:text-lg">{faq.q}</span>
                     <ChevronDown
-                      className={`w-5 h-5 shrink-0 transition-transform duration-300 text-blue-500 dark:text-[#00f0ff] ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-5 h-5 shrink-0 transition-transform duration-300 text-blue-500 dark:text-[#00f0ff] ${isOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
                   <AnimatePresence initial={false}>

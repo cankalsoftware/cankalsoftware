@@ -100,6 +100,7 @@ export default async function AeoScannerLayout({
       <script
         type="application/ld+json"
         nonce={nonce}
+        suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(scannerJsonLd) }}
       />
       {children}

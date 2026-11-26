@@ -22,6 +22,7 @@ function ContactFormContent() {
   const scoreParam = searchParams.get("score") || "";
   const gradeParam = searchParams.get("grade") || "";
   const issuesParam = searchParams.get("issues") || "";
+  const topicParam = searchParams.get("topic") || "";
 
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -33,8 +34,12 @@ function ContactFormContent() {
         gradeParam ? ` which received Grade ${gradeParam} (Score: ${scoreParam}/100)` : ""
       }${issuesParam ? ` with ${issuesParam}` : ""}.\n\nWe would like assistance resolving these security vulnerabilities and hardening our infrastructure. Please get in touch with us regarding your remediation services.`;
       setMessage(defaultText);
+    } else if (topicParam === "book") {
+      setMessage(
+        "Hello Cankal Software,\n\nI am interested in \"The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery\" by Ali Cankal.\n\nPlease keep me updated on early-access chapters, companion repository releases, or AI-augmented SDLC workshops for our engineering team."
+      );
     }
-  }, [domainParam, scoreParam, gradeParam, issuesParam]);
+  }, [domainParam, scoreParam, gradeParam, issuesParam, topicParam]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

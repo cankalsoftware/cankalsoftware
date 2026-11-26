@@ -30,7 +30,7 @@ Cankal Software and IT Consultancy Ltd. is a UK-registered technology consultanc
 ## Client Success Stories & Case Studies
 - **Yangincim ([https://yangincim.com](https://yangincim.com)):** AI fire safety monitoring, reducing operational costs by 30%.
 - **Uzman Yangin ([https://www.uzman-yangin.com](https://www.uzman-yangin.com)):** Fire safety digital transformation, boosting inquiries by 50%.
-- **Dardayim ([https://dardayim.com](https://dardayim.com)):** Scalable artisan e-commerce platform (+40% sales).
+- **WalnutIQ & Pinarlik.com ([https://pinarlik.com](https://pinarlik.com)):** Integrated walnut orchard mobile app and companion web platform featured as the dual live SDLC case study in [The AI-Augmented SDLC](https://cankalsoftware.com/book).
 - **Ali Cankal ([https://alicankal.com](https://alicankal.com)):** Developer branding and personal portfolio hub.
 - **CBT-OS ([https://cbt-os.com](https://cbt-os.com)):** Secure cognitive behavioral therapy operating system (+25% therapist efficiency).
 - **Mentorin AI ([https://mentorinai.com](https://mentorinai.com)):** Machine learning-powered mentorship matching system.
@@ -41,3 +41,6 @@ Cankal Software and IT Consultancy Ltd. is a UK-registered technology consultanc
 - **Website:** [https://cankalsoftware.com](https://cankalsoftware.com)
 - **Email:** info@cankalsoftware.com
 - **Country:** United Kingdom (Serving UK & Global Clients)
+
+## Publications & Living Book Hub
+- **The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery ([https://cankalsoftware.com/book](https://cankalsoftware.com/book)):** Authored by Ali Cankal (MSc) under the Cankal Software imprint. Bridges classical software engineering logic with AI-augmented and agentic delivery across 12 unified SDLC stages using the ACT + Contrast Teaching Loop, paired with dual living case studies (WalnutIQ mobile platform and pinarlik.com web application).
