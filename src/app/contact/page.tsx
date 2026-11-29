@@ -38,6 +38,12 @@ function ContactFormContent() {
       setMessage(
         "Hello Cankal Software,\n\nI am interested in \"The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery\" by Ali Cankal.\n\nPlease keep me updated on early-access chapters, companion repository releases, or AI-augmented SDLC workshops for our engineering team."
       );
+    } else if (topicParam === "ai-governance") {
+      setMessage(
+        `Hello Cankal Software,\n\nWe reviewed your 2026 AI Security, Regulation & Governance Report${
+          scoreParam ? ` and completed the AI Governance Readiness Self-Check (${scoreParam}% readiness)` : ""
+        }.\n\nWe would like to discuss AI governance, Shadow AI risk mitigation, EU AI Act / UK NCSC & ICO alignment, and security hardening for our organisation.`
+      );
     }
   }, [domainParam, scoreParam, gradeParam, issuesParam, topicParam]);
 

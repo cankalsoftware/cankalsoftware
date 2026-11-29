@@ -26,6 +26,7 @@ import {
   Sparkles,
   HelpCircle,
   BookOpen,
+  Scale,
 } from "lucide-react";
 
 export default function Home() {
@@ -273,6 +274,35 @@ export default function Home() {
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
               We help you effectively integrate AI into your business to solve problems, accelerate growth, and work smarter.
             </p>
+          </div>
+
+          {/* 1st Topic: AI Security, Regulation & Governance Report Spotlight */}
+          <div className="mb-10 p-6 rounded-3xl glass border border-purple-500/25 dark:border-[#00f0ff]/35 bg-gradient-to-r from-blue-500/5 via-purple-500/10 to-cyan-500/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#9333ea] to-[#00f0ff] flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-500/20">
+                <Scale className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="font-bold text-base md:text-lg">
+                    2026 Report: AI Security, Regulation &amp; Governance
+                  </h4>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-[#2563eb] dark:text-[#00f0ff] border border-blue-500/30">
+                    EU AI ACT • UK NCSC • OWASP
+                  </span>
+                </div>
+                <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+                  Workplace Shadow AI risks, EU AI Act 2026 enforcement, UK NCSC &amp; ICO rules, and how our live security tools verify your compliance.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/ai-governance"
+              className="px-5 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] dark:bg-gradient-to-r dark:from-[#b52bff] dark:to-[#00f0ff] dark:hover:opacity-90 text-white font-semibold text-xs transition-all shadow-md flex items-center gap-1.5 shrink-0"
+            >
+              <span>Read Governance Report</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           {/* AEO & LLM Search Readiness Scanner Feature */}

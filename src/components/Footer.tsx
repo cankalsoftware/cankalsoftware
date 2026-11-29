@@ -204,6 +204,17 @@ export function Footer() {
                 <ul className="mt-1.5 space-y-1.5 sm:pl-3.5 sm:border-l sm:border-black/10 dark:sm:border-white/10">
                   <li>
                     <Link
+                      href="/ai-governance"
+                      className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
+                    >
+                      AI Security &amp; Governance{" "}
+                      <span className="text-[10px] px-1.5 py-0.5 bg-indigo-500/10 dark:bg-cyan-500/20 text-indigo-600 dark:text-[#00f0ff] rounded font-bold">
+                        REPORT
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/aeo-scanner"
                       className="text-sm font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors inline-flex items-center gap-1.5 justify-center sm:justify-start"
                     >

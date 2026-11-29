@@ -43,4 +43,5 @@ Cankal Software and IT Consultancy Ltd. is a UK-registered technology consultanc
 - **Country:** United Kingdom (Serving UK & Global Clients)
 
 ## Publications & Living Book Hub
+- **AI Security, Regulation & Governance Report (2026) ([https://cankalsoftware.com/ai-governance](https://cankalsoftware.com/ai-governance)):** Executive guide covering workplace Shadow AI risks, EU AI Act enforcement (including Regulation (EU) 2026/1744), UK NCSC/AISI/ICO governance, OWASP LLM & Agentic threats, NIST AI RMF, ISO/IEC 42001, and compliance verification mapped to Cankal Software's security tools.
 - **The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery ([https://cankalsoftware.com/book](https://cankalsoftware.com/book)):** Authored by Ali Cankal (MSc) under the Cankal Software imprint. Bridges classical software engineering logic with AI-augmented and agentic delivery across 12 unified SDLC stages using the ACT + Contrast Teaching Loop, paired with dual living case studies (WalnutIQ mobile platform and pinarlik.com web application).

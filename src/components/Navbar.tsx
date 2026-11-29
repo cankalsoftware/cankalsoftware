@@ -20,6 +20,7 @@ import {
   Mail,
   Flame,
   BookOpen,
+  Scale,
 } from "lucide-react";
 
 export function Navbar() {
@@ -39,6 +40,15 @@ export function Navbar() {
   }, []);
 
   const toolItems = [
+    {
+      name: "AI Security & Governance",
+      desc: "2026 EU AI Act, UK NCSC & OWASP AI security report & compliance map",
+      href: "/ai-governance",
+      badge: "REPORT",
+      badgeColor: "bg-indigo-500/10 dark:bg-cyan-500/20 text-indigo-600 dark:text-[#00f0ff] border-indigo-500/20",
+      icon: Scale,
+      external: false,
+    },
     {
       name: "AEO & LLM Scanner",
       desc: "Audit ChatGPT, Claude & Perplexity search readiness & schemas",
