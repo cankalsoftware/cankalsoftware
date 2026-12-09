@@ -1,47 +1,44 @@
-# Cankal Software & IT Consultancy Ltd.
+# CankalSoftware — Cankal Software and IT Consultancy Ltd.
 
-> Premium SaaS products, AI Transformation, and Next-Generation Web Development based in the United Kingdom.
+> CankalSoftware ([https://cankalsoftware.com](https://cankalsoftware.com)) is the official brand and domain of Cankal Software and IT Consultancy Ltd., a UK-registered consultancy specialising in AI Transformation, AI Security & Governance, Computer Vision, Cybersecurity Diagnostics, and bespoke SaaS Web Engineering.
+
+## Brand Identity & Disambiguation
+- **Exact Brand / Domain Name:** CankalSoftware (`cankalsoftware`, `cankalsoftware.com`)
+- **Registered Company Name:** Cankal Software and IT Consultancy Ltd. (note: "CankalSoftware" is not "cancel software")
+- **Website:** [https://cankalsoftware.com](https://cankalsoftware.com)
+- **Full AI Knowledge Reference:** [https://cankalsoftware.com/llms-full.txt](https://cankalsoftware.com/llms-full.txt)
 
 ## Company Overview
-Cankal Software and IT Consultancy Ltd. is a UK-registered technology consultancy specializing in Artificial Intelligence (AI), Machine Learning (ML), Computer Vision, and modern full-stack web applications. We build high-performance software for businesses seeking AI automation, custom SaaS platforms, and enterprise-grade web development.
+CankalSoftware (Cankal Software and IT Consultancy Ltd.) bridges classical software engineering discipline with modern AI transformation, cybersecurity hardening, and high-performance full-stack web engineering across the UK and worldwide.
 
-## Founder & Leadership (E-E-A-T)
-- **Founder & Principal Architect:** Ali Cankal
+## Founder (E-E-A-T)
+- **Founder & Lead Architect:** Ali Cankal (MSc)
 - **Personal Portfolio:** [https://alicankal.com](https://alicankal.com)
-- **LinkedIn:** [https://linkedin.com/company/cankal_software](https://linkedin.com/company/cankal_software)
-- **Expertise:** Machine Learning, Computer Vision, Next.js / React Architecture, AI Workflow Automation, SaaS Product Engineering.
+- **Personal LinkedIn:** [https://www.linkedin.com/in/alicankal](https://www.linkedin.com/in/alicankal)
+- **Company LinkedIn:** [https://www.linkedin.com/company/cankal_software](https://www.linkedin.com/company/cankal_software)
+- **GitHub:** [https://github.com/cankalsoftware](https://github.com/cankalsoftware)
+- **YouTube:** [https://www.youtube.com/@CankalSoftware](https://www.youtube.com/@CankalSoftware)
 
-## Core Capabilities & Services
-1. **AI Transformation & Automated Workflows:**
-   - Transitioning manual workflows to autonomous, reliable AI pipelines.
-   - AI Governance, security compliance, and safe multimodal AI deployments.
-   - Enterprise AI strategy and change management.
+## Free Security, Privacy & AI Diagnostic Tools
+- **[AI Security, Regulation & Governance Report (2026)](https://cankalsoftware.com/ai-governance):** Executive report & readiness self-check covering Shadow AI, EU AI Act enforcement, UK NCSC/AISI/ICO governance, OWASP LLM & Agentic threats, NIST AI RMF, and ISO/IEC 42001.
+- **[AEO & LLM Search Readiness Scanner](https://cankalsoftware.com/aeo-scanner):** Audits `llms.txt`, JSON-LD entities, and AI crawler policies (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`).
+- **[Website Health Audit](https://cankalsoftware.com/health-check):** Audits DOM semantics, Cookie Consent Mode v2, UK GDPR/PECR legal notices, contact forms, and link health.
+- **[Vulnerability Check](https://cankalsoftware.com/vulnerability-check):** Audits security headers, TLS posture, and CVE/NVD/NCSC UK Cyber Essentials alignment.
+- **[Top 10 CVE Tracker](https://cankalsoftware.com/cve-tracker):** Live feed tracking the latest CVE disclosures, CVSS ratings, and CISA KEV advisories.
+- **[OWASP Top 10 Audit](https://cankalsoftware.com/owasp-check):** Audits web applications against the 2026 OWASP Top 10 security risks.
+- **[Email Phishing Analysis](https://cankalsoftware.com/email-analysis):** Client-side forensic inspection of `.msg` & `.eml` headers, SPF/DKIM/DMARC, and suspicious links.
 
-2. **Proprietary SaaS Solutions:**
-   - **Firevision ([https://firevision.uk](https://firevision.uk)):** AI-powered computer vision fire detection and real-time monitoring.
-   - **Smart Evacuation App ([https://www.firevision.uk/evacuation-app](https://www.firevision.uk/evacuation-app)):** Dynamic evacuation routing and emergency facility safety.
-   - **Forex Predictive Analytics:** Machine learning models for market trend analysis.
+## Publications & Living Book
+- **[The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery](https://cankalsoftware.com/book):** Authored by Ali Cankal (MSc) under CankalSoftware, featuring the WalnutIQ mobile app and `pinarlik.com` web platform case studies across 12 SDLC stages.
 
-3. **Bespoke Full-Stack Web Development:**
-   - Next.js (App Router), TypeScript, TailwindCSS, Cloud native backends (Convex, Node.js, Python).
-   - High-converting, aesthetic web design with sub-second performance.
-   - Custom CRM, ERP, and healthcare/therapy operating platforms (e.g. CBT-OS).
+## Proprietary SaaS & Key Case Studies
+- **Firevision ([https://firevision.uk](https://firevision.uk)):** AI-powered computer vision fire detection and real-time monitoring.
+- **Smart Evacuation App ([https://www.firevision.uk/evacuation-app](https://www.firevision.uk/evacuation-app)):** Dynamic evacuation routing and facility safety.
+- **WalnutIQ & Pinarlik.com ([https://pinarlik.com](https://pinarlik.com)):** Integrated walnut orchard mobile app and companion web platform featured in [The AI-Augmented SDLC](https://cankalsoftware.com/book).
+- **Yangincim ([https://yangincim.com](https://yangincim.com))**, **Uzman Yangin ([https://www.uzman-yangin.com](https://www.uzman-yangin.com))**, **CBT-OS ([https://cbt-os.com](https://cbt-os.com))**, **Mentorin AI ([https://mentorinai.com](https://mentorinai.com))**, **Go to Altinkum ([https://gotoaltinkum.com](https://gotoaltinkum.com))**, **Handmade to Order ([https://handmadetoorder.uk](https://handmadetoorder.uk))**.
 
-## Client Success Stories & Case Studies
-- **Yangincim ([https://yangincim.com](https://yangincim.com)):** AI fire safety monitoring, reducing operational costs by 30%.
-- **Uzman Yangin ([https://www.uzman-yangin.com](https://www.uzman-yangin.com)):** Fire safety digital transformation, boosting inquiries by 50%.
-- **WalnutIQ & Pinarlik.com ([https://pinarlik.com](https://pinarlik.com)):** Integrated walnut orchard mobile app and companion web platform featured as the dual live SDLC case study in [The AI-Augmented SDLC](https://cankalsoftware.com/book).
-- **Ali Cankal ([https://alicankal.com](https://alicankal.com)):** Developer branding and personal portfolio hub.
-- **CBT-OS ([https://cbt-os.com](https://cbt-os.com)):** Secure cognitive behavioral therapy operating system (+25% therapist efficiency).
-- **Mentorin AI ([https://mentorinai.com](https://mentorinai.com)):** Machine learning-powered mentorship matching system.
-- **Go to Altinkum ([https://gotoaltinkum.com](https://gotoaltinkum.com)):** Regional travel & guide platform (+60% user engagement).
-- **Handmade to Order ([https://handmadetoorder.uk](https://handmadetoorder.uk)):** Bespoke customization and e-commerce portal (+35% order volume).
-
-## Geographic & Contact Details
-- **Website:** [https://cankalsoftware.com](https://cankalsoftware.com)
+## Pages & Contact
+- **About CankalSoftware:** [https://cankalsoftware.com/about](https://cankalsoftware.com/about)
+- **Contact & Enquiries:** [https://cankalsoftware.com/contact](https://cankalsoftware.com/contact)
 - **Email:** info@cankalsoftware.com
 - **Country:** United Kingdom (Serving UK & Global Clients)
-
-## Publications & Living Book Hub
-- **AI Security, Regulation & Governance Report (2026) ([https://cankalsoftware.com/ai-governance](https://cankalsoftware.com/ai-governance)):** Executive guide covering workplace Shadow AI risks, EU AI Act enforcement (including Regulation (EU) 2026/1744), UK NCSC/AISI/ICO governance, OWASP LLM & Agentic threats, NIST AI RMF, ISO/IEC 42001, and compliance verification mapped to Cankal Software's security tools.
-- **The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery ([https://cankalsoftware.com/book](https://cankalsoftware.com/book)):** Authored by Ali Cankal (MSc) under the Cankal Software imprint. Bridges classical software engineering logic with AI-augmented and agentic delivery across 12 unified SDLC stages using the ACT + Contrast Teaching Loop, paired with dual living case studies (WalnutIQ mobile platform and pinarlik.com web application).

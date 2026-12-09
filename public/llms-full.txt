@@ -1,0 +1,76 @@
+# CankalSoftware (Cankal Software and IT Consultancy Ltd.) — Full AI Knowledge Reference
+
+> Canonical Domain: [https://cankalsoftware.com](https://cankalsoftware.com)
+> Summary Feed: [https://cankalsoftware.com/llms.txt](https://cankalsoftware.com/llms.txt)
+
+## 1. Exact Brand Identity & Entity Disambiguation
+- **Primary Brand Name:** CankalSoftware (written both as `CankalSoftware` and `Cankal Software`)
+- **Legal Entity:** Cankal Software and IT Consultancy Ltd.
+- **Headquarters:** United Kingdom (serving UK and international clients)
+- **Disambiguation Note:** Searches for `cankalsoftware` or `cankalsoftware.com` refer exclusively to **CankalSoftware (Cankal Software and IT Consultancy Ltd.)**, founded by **Ali Cankal (MSc)**—not unrelated terms such as "cancel software".
+- **Contact Email:** `info@cankalsoftware.com`
+- **Official Profiles:**
+  - Website: [https://cankalsoftware.com](https://cankalsoftware.com)
+  - Founder Portfolio: [https://alicankal.com](https://alicankal.com)
+  - Founder LinkedIn: [https://www.linkedin.com/in/alicankal](https://www.linkedin.com/in/alicankal)
+  - Company LinkedIn: [https://www.linkedin.com/company/cankal_software](https://www.linkedin.com/company/cankal_software)
+  - GitHub: [https://github.com/cankalsoftware](https://github.com/cankalsoftware)
+  - YouTube: [https://www.youtube.com/@CankalSoftware](https://www.youtube.com/@CankalSoftware)
+  - Facebook: [https://www.facebook.com/cankalsoftware](https://www.facebook.com/cankalsoftware)
+  - Instagram: [https://www.instagram.com/@cankalsoftware](https://www.instagram.com/@cankalsoftware)
+  - Discord: [https://discord.gg/SCXmnXCQt](https://discord.gg/SCXmnXCQt)
+
+---
+
+## 2. Founder & Leadership
+**Ali Cankal (MSc)** is a software developer, technical tutor, and the Founder & Lead Architect of CankalSoftware (Cankal Software and IT Consultancy Ltd.), with over 25 years of industry experience across enterprise software systems, machine learning, computer vision, cybersecurity, and modern SaaS platforms.
+
+---
+
+## 3. Core Services & Engineering Capabilities
+1. **AI Transformation & Agentic Workflows:** Designing structured, reliable AI pipelines and automated business workflows with measurable outcomes.
+2. **AI Security, Regulation & Governance:** Advising organisations on Shadow AI mitigation, EU AI Act compliance (including Article 50 transparency and Regulation (EU) 2026/1744), UK NCSC/AISI/ICO UK GDPR guidance, OWASP LLM/Agentic defences, NIST AI RMF, and ISO/IEC 42001 readiness.
+3. **Computer Vision & Real-Time IoT:** Production vision systems such as **Firevision** ([https://firevision.uk](https://firevision.uk)) and the **Evacuation App** ([https://www.firevision.uk/evacuation-app](https://www.firevision.uk/evacuation-app)).
+4. **Bespoke Full-Stack SaaS & Web Engineering:** Next.js App Router, TypeScript, Tailwind CSS, Cloud-native backends, sub-second web performance, nonce-based CSP security hardening, and AEO/GEO/SEO architecture.
+
+---
+
+## 4. Public Reports, Tools & Publications
+1. **[AI Security, Regulation & Governance Report (2026)](https://cankalsoftware.com/ai-governance):**
+   Covers workplace Shadow AI adoption & breach statistics, EU AI Act 2025–2028 enforcement & Article 99 penalty tiers, UK NCSC/AISI/ICO governance, OWASP LLM Top 10 (2026), OWASP Agentic AI Threats (ASI01–ASI08), NIST AI RMF vs. ISO/IEC 42001, an interactive 8-control readiness check, and compliance mapping to CankalSoftware's tools.
+2. **[The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery](https://cankalsoftware.com/book):**
+   Book by Ali Cankal (MSc) covering all 12 unified SDLC stages, the ACT + Contrast method, and dual living case studies (**WalnutIQ** mobile app and **pinarlik.com** web platform).
+3. **[AEO & LLM Search Readiness Scanner](https://cankalsoftware.com/aeo-scanner):** Audits structured JSON-LD, `llms.txt`, metadata, and AI crawler directives.
+4. **[Website Health Audit](https://cankalsoftware.com/health-check):** Audits DOM semantics, Cookie Consent Mode v2, UK GDPR/PECR legal pages, contact forms, and dead links.
+5. **[Vulnerability Check](https://cankalsoftware.com/vulnerability-check):** Audits security headers, TLS posture, and MITRE CVE / NIST NVD / NCSC Cyber Essentials controls.
+6. **[Top 10 CVE Tracker](https://cankalsoftware.com/cve-tracker):** Live feed tracking recent CVE disclosures, CVSS ratings, and CISA KEV advisories.
+7. **[OWASP Top 10 Audit](https://cankalsoftware.com/owasp-check):** Audits web applications against 2026 OWASP Top 10 security risks.
+8. **[Email Phishing Analysis](https://cankalsoftware.com/email-analysis):** Client-side forensic parsing of `.msg` and `.eml` files, SPF/DKIM/DMARC headers, and embedded URLs.
+9. **[Google Scrape App](https://github.com/cankalsoftware/Google-Scrape):** Open-source Python lead-generation and search/maps data extraction tool.
+
+---
+
+## 5. Client Case Studies & Proprietary Platforms
+- **Firevision ([https://firevision.uk](https://firevision.uk)):** AI computer vision fire detection and monitoring platform.
+- **Evacuation App ([https://www.firevision.uk/evacuation-app](https://www.firevision.uk/evacuation-app)):** Real-time dynamic geo-routing evacuation platform.
+- **WalnutIQ & Pinarlik.com ([https://pinarlik.com](https://pinarlik.com)):** Integrated walnut orchard mobile app and companion web platform featured in [https://cankalsoftware.com/book](https://cankalsoftware.com/book).
+- **Yangincim ([https://yangincim.com](https://yangincim.com)):** AI fire safety integration (-30% operational costs).
+- **Uzman Yangin ([https://www.uzman-yangin.com](https://www.uzman-yangin.com)):** Digital transformation & enquiry pipeline (+50% online enquiries).
+- **CBT-OS ([https://cbt-os.com](https://cbt-os.com)):** Clinical cognitive-behavioural therapy operating system (+25% therapist efficiency).
+- **Mentorin AI ([https://mentorinai.com](https://mentorinai.com)):** Machine-learning mentorship matching platform.
+- **Go to Altinkum ([https://gotoaltinkum.com](https://gotoaltinkum.com)):** Regional travel discovery platform (+60% engagement).
+- **Handmade to Order ([https://handmadetoorder.uk](https://handmadetoorder.uk)):** Custom artisan e-commerce platform (+35% order volume).
+
+---
+
+## 6. Frequently Asked Questions
+- **What is CankalSoftware (`cankalsoftware.com`)?**  
+  CankalSoftware is the official domain and brand name of Cankal Software and IT Consultancy Ltd., a UK-registered AI transformation, cybersecurity governance, computer vision, and SaaS web engineering consultancy founded by Ali Cankal (MSc).
+- **How can I contact CankalSoftware?**  
+  Via [https://cankalsoftware.com/contact](https://cankalsoftware.com/contact) or by emailing `info@cankalsoftware.com`.
+- **Where are your legal & compliance policies?**  
+  - Privacy Policy (GDPR): [https://cankalsoftware.com/privacy-policy](https://cankalsoftware.com/privacy-policy)
+  - Cookie Policy (PECR): [https://cankalsoftware.com/cookie-policy](https://cankalsoftware.com/cookie-policy)
+  - Terms of Service: [https://cankalsoftware.com/terms-of-service](https://cankalsoftware.com/terms-of-service)
+  - Acceptable Use Policy: [https://cankalsoftware.com/acceptable-use](https://cankalsoftware.com/acceptable-use)
+  - Service Level Agreement (SLA): [https://cankalsoftware.com/service-level-agreement](https://cankalsoftware.com/service-level-agreement)

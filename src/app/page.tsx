@@ -127,6 +127,10 @@ export default function Home() {
 
   const faqs = [
     {
+      q: "What is CankalSoftware (cankalsoftware.com)?",
+      a: "CankalSoftware is the official domain and brand name of Cankal Software and IT Consultancy Ltd., a UK-registered AI transformation, cybersecurity governance, computer vision, and bespoke SaaS web engineering consultancy founded by Ali Cankal (MSc).",
+    },
+    {
       q: "What services does Cankal Software provide?",
       a: "We specialise in end-to-end AI Transformation, Machine Learning & Computer Vision systems (such as Firevision), high-performance custom SaaS platforms, and bespoke web application engineering using modern stacks like Next.js and Cloud native infrastructure.",
     },
@@ -170,6 +174,7 @@ export default function Home() {
       {/* Dynamic FAQ Schema for AEO & Google Rich Snippets */}
       <script
         type="application/ld+json"
+        suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
@@ -204,7 +209,7 @@ export default function Home() {
             </span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 opacity-80 leading-relaxed">
-            Premium SaaS products, custom AI systems, and high-converting web applications, engineered by Cankal Software & IT Consultancy Ltd.
+            Premium SaaS products, custom AI systems, cybersecurity governance, and high-converting web applications, engineered by CankalSoftware (Cankal Software &amp; IT Consultancy Ltd.).
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

@@ -23,16 +23,25 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cankalsoftware.com"),
+  applicationName: "CankalSoftware",
   alternates: {
     canonical: "https://cankalsoftware.com",
   },
   title: {
-    default: "Cankal Software & IT Consultancy Ltd. | AI & Web Development",
-    template: "%s | Cankal Software",
+    default: "CankalSoftware (Cankal Software) | AI, Cybersecurity & Web Engineering",
+    template: "%s | CankalSoftware",
   },
   description:
-    "Premium SaaS and AI-driven Web Development Solutions. Cankal Software specializes in Machine Learning, Computer Vision, and high-end web applications based in the UK.",
+    "CankalSoftware (Cankal Software and IT Consultancy Ltd.) is a UK-based AI transformation, cybersecurity governance, computer vision, and SaaS web engineering consultancy founded by Ali Cankal.",
   keywords: [
+    "CankalSoftware",
+    "cankalsoftware",
+    "cankalsoftware.com",
+    "Cankal Software",
+    "Cankal Software and IT Consultancy Ltd.",
+    "Ali Cankal",
+    "AI Security & Governance",
+    "EU AI Act",
     "Software Development",
     "AI Transformation",
     "Artificial Intelligence",
@@ -42,8 +51,6 @@ export const metadata: Metadata = {
     "Web Development",
     "IT Consultancy",
     "Next.js",
-    "Cankal Software",
-    "Ali Cankal",
     "UK IT Company",
     "Firevision",
     "Evacuation App",
@@ -55,24 +62,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     url: "https://cankalsoftware.com",
-    title: "Cankal Software & IT Consultancy Ltd. | AI & Web Development",
+    title: "CankalSoftware (Cankal Software) | AI, Cybersecurity & Web Engineering",
     description:
-      "Transform your business with custom AI solutions, automated workflows, and high-performance SaaS web applications.",
-    siteName: "Cankal Software",
+      "CankalSoftware (Cankal Software and IT Consultancy Ltd.) delivers enterprise AI transformation, AI security & governance audits, computer vision, and bespoke SaaS web engineering.",
+    siteName: "CankalSoftware",
     images: [
       {
         url: "/cankalsoftware-neon-logo.png",
         width: 1200,
         height: 630,
-        alt: "Cankal Software - AI & Web Development",
+        alt: "CankalSoftware (Cankal Software) - AI, Cybersecurity & Web Engineering",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cankal Software & IT Consultancy Ltd. | AI & Web Development",
+    title: "CankalSoftware (Cankal Software) | AI, Cybersecurity & Web Engineering",
     description:
-      "Transform your business with custom AI solutions, automated workflows, and high-performance SaaS web applications.",
+      "CankalSoftware (Cankal Software and IT Consultancy Ltd.) — AI transformation, cybersecurity governance, computer vision, and SaaS web engineering.",
     images: ["/cankalsoftware-neon-logo.png"],
     creator: "@alicankal",
   },
@@ -102,12 +109,27 @@ const jsonLd = {
     {
       "@type": ["Organization", "ProfessionalService"],
       "@id": "https://cankalsoftware.com/#organization",
-      name: "Cankal Software and IT Consultancy Ltd.",
+      name: "CankalSoftware",
+      legalName: "Cankal Software and IT Consultancy Ltd.",
+      alternateName: [
+        "CankalSoftware",
+        "cankalsoftware",
+        "Cankal Software",
+        "cankalsoftware.com",
+        "Cankal Software and IT Consultancy Ltd.",
+      ],
+      brand: {
+        "@type": "Brand",
+        name: "CankalSoftware",
+        alternateName: "Cankal Software",
+        url: "https://cankalsoftware.com",
+        logo: "https://cankalsoftware.com/icon.png",
+      },
       url: "https://cankalsoftware.com",
       logo: "https://cankalsoftware.com/icon.png",
       image: "https://cankalsoftware.com/cankalsoftware-neon-logo.png",
       description:
-        "UK-based technology consultancy specializing in AI, Machine Learning, Computer Vision, and full-stack web applications.",
+        "CankalSoftware (Cankal Software and IT Consultancy Ltd.) is a UK-based technology consultancy specialising in AI transformation, AI security & governance, Machine Learning, Computer Vision, and full-stack web applications.",
       founder: {
         "@type": "Person",
         "@id": "https://alicankal.com/#person",
@@ -129,6 +151,11 @@ const jsonLd = {
         { "@type": "AdministrativeArea", name: "Worldwide" },
       ],
       knowsAbout: [
+        "AI Security & Governance",
+        "EU AI Act Compliance",
+        "Cybersecurity Audits",
+        "OWASP Security",
+        "AEO & LLM Search Optimisation",
         "Artificial Intelligence",
         "Machine Learning",
         "Computer Vision",
@@ -144,6 +171,10 @@ const jsonLd = {
       },
       sameAs: [
         "https://www.linkedin.com/company/cankal_software",
+        "https://github.com/cankalsoftware",
+        "https://www.youtube.com/@CankalSoftware",
+        "https://www.facebook.com/cankalsoftware",
+        "https://www.instagram.com/@cankalsoftware",
         "https://alicankal.com",
       ],
     },
@@ -151,9 +182,28 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://cankalsoftware.com/#website",
       url: "https://cankalsoftware.com",
-      name: "Cankal Software",
+      name: "CankalSoftware",
+      alternateName: [
+        "Cankal Software",
+        "cankalsoftware",
+        "cankalsoftware.com",
+        "Cankal Software and IT Consultancy Ltd.",
+      ],
       publisher: { "@id": "https://cankalsoftware.com/#organization" },
       inLanguage: "en-GB",
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://cankalsoftware.com/#webpage",
+      url: "https://cankalsoftware.com",
+      name: "CankalSoftware (Cankal Software) | AI, Cybersecurity & Web Engineering",
+      isPartOf: { "@id": "https://cankalsoftware.com/#website" },
+      about: { "@id": "https://cankalsoftware.com/#organization" },
+      inLanguage: "en-GB",
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", "h2"],
+      },
     },
   ],
 };
@@ -167,11 +217,23 @@ export default async function RootLayout({
 
   return (
     <html
-      lang="en"
+      lang="en-GB"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="CankalSoftware LLMs Summary"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms-full.txt"
+          title="CankalSoftware LLMs Full Reference"
+        />
         <script
           nonce={nonce}
           suppressHydrationWarning
