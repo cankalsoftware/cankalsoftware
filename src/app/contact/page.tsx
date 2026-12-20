@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, Suspense } from "react";
+import { useSearchParams, type ReadonlyURLSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { GlassContainer } from "@/components/UIComponents";
+import { PriceGuideSection } from "@/components/PriceGuideSection";
 import {
   Mail,
   MapPin,
@@ -12,40 +13,66 @@ import {
   Globe2,
   ExternalLink,
   ShieldCheck,
+  ArrowDown,
 } from "lucide-react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { trackFbEvent } from "@/components/MetaPixel";
 
-function ContactFormContent() {
-  const searchParams = useSearchParams();
+function buildInitialMessage(searchParams: ReadonlyURLSearchParams): string {
   const domainParam = searchParams.get("domain") || "";
   const scoreParam = searchParams.get("score") || "";
   const gradeParam = searchParams.get("grade") || "";
   const issuesParam = searchParams.get("issues") || "";
   const topicParam = searchParams.get("topic") || "";
+  const serviceParam = searchParams.get("service") || "";
+  const priceParam = searchParams.get("price") || "";
 
-  const [message, setMessage] = useState("");
+  if (domainParam) {
+    return `Hello Cankal Software,\n\nI ran a Vulnerability Check on my website (${domainParam})${
+      gradeParam ? ` which received Grade ${gradeParam} (Score: ${scoreParam}/100)` : ""
+    }${issuesParam ? ` with ${issuesParam}` : ""}.\n\nWe would like assistance resolving these security vulnerabilities and hardening our infrastructure. Please get in touch with us regarding your remediation services.`;
+  }
+
+  if (topicParam === "book") {
+    return 'Hello Cankal Software,\n\nI am interested in "The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery" by Ali Cankal.\n\nPlease keep me updated on early-access chapters, companion repository releases, or AI-augmented SDLC workshops for our engineering team.';
+  }
+
+  if (topicParam === "ai-governance") {
+    return `Hello Cankal Software,\n\nWe reviewed your 2026 AI Security, Regulation & Governance Report${
+      scoreParam ? ` and completed the AI Governance Readiness Self-Check (${scoreParam}% readiness)` : ""
+    }.\n\nWe would like to discuss AI governance, Shadow AI risk mitigation, EU AI Act / UK NCSC & ICO alignment, and security hardening for our organisation.`;
+  }
+
+  if (serviceParam) {
+    return `Hello Cankal Software,\n\nI would like to enquire about "${serviceParam}"${
+      priceParam ? ` (${priceParam})` : ""
+    } from your Price Guide.\n\nPlease let me know your availability and next steps.`;
+  }
+
+  return "";
+}
+
+function ContactFormContent({
+  initialMessage,
+}: {
+  initialMessage: string;
+}) {
+  const [message, setMessage] = useState(initialMessage);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const { executeRecaptcha } = useGoogleReCaptcha();
 
-  useEffect(() => {
-    if (domainParam) {
-      const defaultText = `Hello Cankal Software,\n\nI ran a Vulnerability Check on my website (${domainParam})${
-        gradeParam ? ` which received Grade ${gradeParam} (Score: ${scoreParam}/100)` : ""
-      }${issuesParam ? ` with ${issuesParam}` : ""}.\n\nWe would like assistance resolving these security vulnerabilities and hardening our infrastructure. Please get in touch with us regarding your remediation services.`;
-      setMessage(defaultText);
-    } else if (topicParam === "book") {
-      setMessage(
-        "Hello Cankal Software,\n\nI am interested in \"The AI-Augmented SDLC: From Classical Foundations to Agentic Software Delivery\" by Ali Cankal.\n\nPlease keep me updated on early-access chapters, companion repository releases, or AI-augmented SDLC workshops for our engineering team."
-      );
-    } else if (topicParam === "ai-governance") {
-      setMessage(
-        `Hello Cankal Software,\n\nWe reviewed your 2026 AI Security, Regulation & Governance Report${
-          scoreParam ? ` and completed the AI Governance Readiness Self-Check (${scoreParam}% readiness)` : ""
-        }.\n\nWe would like to discuss AI governance, Shadow AI risk mitigation, EU AI Act / UK NCSC & ICO alignment, and security hardening for our organisation.`
-      );
+  const handleSelectService = (serviceName: string, rate: string) => {
+    setMessage(
+      `Hello Cankal Software,\n\nI would like to enquire about "${serviceName}" (${rate}) from your Price Guide.\n\nPlease let me know your availability and next steps.`
+    );
+    const formEl = document.getElementById("contact-form");
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }, [domainParam, scoreParam, gradeParam, issuesParam, topicParam]);
+    window.setTimeout(() => {
+      document.getElementById("name")?.focus({ preventScroll: true });
+    }, 350);
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -90,22 +117,31 @@ function ContactFormContent() {
   };
 
   return (
-    <div className="pt-4 pb-12 md:pt-6 md:pb-16 max-w-5xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-16"
-      >
-        <h1 className="text-4xl md:text-6xl font-bold mb-4">
-          Get in <span className="text-[#2563eb] dark:text-[#b52bff]">Touch</span>
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Ready to transform your business with AI, deploy a custom SaaS, or build a hardened, high-performance web platform? Let&apos;s discuss your project.
-        </p>
-      </motion.div>
+    <div className="pt-4 pb-12 md:pt-6 md:pb-16 max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">
+            Get in <span className="text-[#2563eb] dark:text-[#b52bff]">Touch</span>
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Ready to transform your business with AI, deploy a custom SaaS, or build a hardened, high-performance web platform? Let&apos;s discuss your project.
+          </p>
+          <div className="mt-5">
+            <a
+              href="#price-guide"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563eb] dark:text-[#00f0ff] hover:underline"
+            >
+              Jump to Price Guide (B2C &amp; B2B) <ArrowDown className="w-4 h-4" />
+            </a>
+          </div>
+        </motion.div>
 
-      <div className="grid md:grid-cols-2 gap-12">
+        <div id="contact-form" className="grid md:grid-cols-2 gap-12 scroll-mt-24">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -250,7 +286,27 @@ function ContactFormContent() {
           </GlassContainer>
         </motion.div>
       </div>
+      </div>
+
+      <section
+        id="price-guide"
+        className="mt-20 pt-14 border-t border-black/10 dark:border-white/10 scroll-mt-24"
+      >
+        <PriceGuideSection embedded onSelectService={handleSelectService} />
+      </section>
     </div>
+  );
+}
+
+function ContactFormWithParams() {
+  const searchParams = useSearchParams();
+  const initialMessage = buildInitialMessage(searchParams);
+
+  return (
+    <ContactFormContent
+      key={searchParams.toString()}
+      initialMessage={initialMessage}
+    />
   );
 }
 
@@ -263,7 +319,7 @@ export default function ContactPage() {
         </div>
       }
     >
-      <ContactFormContent />
+      <ContactFormWithParams />
     </Suspense>
   );
 }

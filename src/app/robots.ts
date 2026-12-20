@@ -6,6 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/book/companion", "/api/book-companion"],
       },
       {
         userAgent: [
@@ -20,6 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           "Yandex",
         ],
         allow: "/",
+        disallow: ["/book/companion", "/api/book-companion"],
       },
     ],
     sitemap: "https://cankalsoftware.com/sitemap.xml",

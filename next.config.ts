@@ -72,6 +72,17 @@ const apiSecurityHeaders = [
   },
 ];
 
+const companionNoIndexHeaders = [
+  {
+    key: "X-Robots-Tag",
+    value: "noindex, nofollow, noarchive, nosnippet",
+  },
+  {
+    key: "Cache-Control",
+    value: "private, no-store, max-age=0",
+  },
+];
+
 const nextConfig: NextConfig = {
   // Hide X-Powered-By: Next.js banner (CWE-200 prevention)
   poweredByHeader: false,
@@ -85,6 +96,14 @@ const nextConfig: NextConfig = {
       {
         source: "/api/:path*",
         headers: apiSecurityHeaders,
+      },
+      {
+        source: "/book/companion",
+        headers: companionNoIndexHeaders,
+      },
+      {
+        source: "/api/book-companion/:path*",
+        headers: companionNoIndexHeaders,
       },
     ];
   },

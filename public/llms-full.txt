@@ -66,6 +66,8 @@
 ## 6. Frequently Asked Questions
 - **What is CankalSoftware (`cankalsoftware.com`)?**  
   CankalSoftware is the official domain and brand name of Cankal Software and IT Consultancy Ltd., a UK-registered AI transformation, cybersecurity governance, computer vision, and SaaS web engineering consultancy founded by Ali Cankal (MSc).
+- **Where can I view CankalSoftware's pricing and service rates?**  
+  The public B2C and B2B Price Guide is available at [https://cankalsoftware.com/price-guide](https://cankalsoftware.com/price-guide) and embedded below the enquiry form on [https://cankalsoftware.com/contact](https://cankalsoftware.com/contact). It covers personal/home-office B2C hourly rates (£45–£65/hr, £0 local call-out in Milngavie & Bearsden G61/G62), SME/B2B hourly rates (£75–£150/hr), prepaid flexible hour packs (5-Hour SME Pack £395; 10-Hour Senior Engineering Block £1,100), fixed-price web/AEO/GEO packages (from £1,450), AI readiness & automation packages (from £750), office network setup & audit (£950–£1,650), managed retainers (from £295/mo), and managed cloud hosting/VPS (from £25/mo). All commercial B2B prices are exclusive of VAT (where applicable).
 - **How can I contact CankalSoftware?**  
   Via [https://cankalsoftware.com/contact](https://cankalsoftware.com/contact) or by emailing `info@cankalsoftware.com`.
 - **Where are your legal & compliance policies?**  

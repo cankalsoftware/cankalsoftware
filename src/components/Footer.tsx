@@ -197,6 +197,14 @@ export function Footer() {
                   Contact &amp; Enquiries
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/price-guide"
+                  className="font-medium text-foreground/80 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors"
+                >
+                  Price Guide
+                </Link>
+              </li>
               <li className="pt-1.5">
                 <span className="block text-xs font-semibold uppercase tracking-wider text-foreground/60">
                   Tools

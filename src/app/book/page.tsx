@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ExternalLink,
   RotateCcw,
+  KeyRound,
 } from "lucide-react";
 
 const BOOK_HIGHLIGHTS = [
@@ -279,6 +280,33 @@ export default function BookPage() {
                   );
                 })}
               </div>
+
+              {/* Book Companion Button (Key-Gated Unlisted Hub) */}
+              <Link
+                href="/book/companion"
+                rel="nofollow"
+                className="relative z-10 w-full flex items-center justify-between gap-3 p-3.5 rounded-xl glass glass-hover border border-[#2563eb]/30 dark:border-[#00f0ff]/30 transition-all group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2563eb] to-[#00f0ff] dark:from-[#b52bff] dark:to-[#00f0ff] text-white flex items-center justify-center shrink-0 shadow-md">
+                    <KeyRound className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0 text-left">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs sm:text-sm font-bold text-foreground">
+                        Book Companion
+                      </span>
+                      <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/10 dark:bg-purple-500/20 text-[#2563eb] dark:text-[#00f0ff] border border-blue-500/20">
+                        KEY ACCESS
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-muted-foreground truncate">
+                      Updates, Amendments &amp; Project Skills
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#2563eb] dark:text-[#00f0ff] shrink-0 transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </div>
           </div>
         </motion.div>

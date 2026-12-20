@@ -10,6 +10,7 @@ export const SITE_URLS = [
   `https://${HOST}/ai-governance`,
   `https://${HOST}/book`,
   `https://${HOST}/contact`,
+  `https://${HOST}/price-guide`,
   `https://${HOST}/aeo-scanner`,
   `https://${HOST}/health-check`,
   `https://${HOST}/vulnerability-check`,
