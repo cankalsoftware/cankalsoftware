@@ -1,12 +1,20 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  const privatePaths = [
+    "/book/companion",
+    "/api/book-companion",
+    "/admin",
+    "/api/admin",
+    "/api/analytics",
+  ];
+
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/book/companion", "/api/book-companion"],
+        disallow: privatePaths,
       },
       {
         userAgent: [
@@ -21,7 +29,7 @@ export default function robots(): MetadataRoute.Robots {
           "Yandex",
         ],
         allow: "/",
-        disallow: ["/book/companion", "/api/book-companion"],
+        disallow: privatePaths,
       },
     ],
     sitemap: "https://cankalsoftware.com/sitemap.xml",

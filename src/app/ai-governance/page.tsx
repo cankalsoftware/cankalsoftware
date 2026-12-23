@@ -36,6 +36,7 @@ import {
   Cpu,
   Layers,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 type RegTab = "both" | "eu" | "uk";
 type ThreatTab = "llm" | "agentic";
@@ -46,7 +47,26 @@ export default function AiGovernancePage() {
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
 
   const toggleCheck = (id: string) => {
-    setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    setCheckedIds((prev) => {
+      const nextVal = !prev[id];
+      const updated = { ...prev, [id]: nextVal };
+      trackEvent({
+        eventName: "button_click",
+        toolName: "ai-governance",
+        elementId: `aigov_check_${id}`,
+        elementLabel: nextVal ? "Control Checked" : "Control Unchecked",
+      });
+      const count = READINESS_CHECKLIST.filter((i) => updated[i.id]).length;
+      if (count === READINESS_CHECKLIST.length) {
+        trackEvent({
+          eventName: "tool_scan_completed",
+          toolName: "ai-governance",
+          elementId: "aigov_selfcheck_done",
+          elementLabel: "Readiness Check 100%",
+        });
+      }
+      return updated;
+    });
   };
 
   const completedCount = useMemo(
@@ -597,6 +617,14 @@ export default function AiGovernancePage() {
 
                 <Link
                   href={tool.href}
+                  onClick={() =>
+                    trackEvent({
+                      eventName: "cta_click",
+                      toolName: "ai-governance",
+                      elementId: `aigov_tool_${tool.href.replace(/^\//, "").replace(/[^a-z0-9]+/gi, "_")}`,
+                      elementLabel: tool.name,
+                    })
+                  }
                   className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-[#2563eb] dark:text-[#00f0ff] hover:underline"
                 >
                   {tool.ctaLabel} <ArrowRight className="w-3.5 h-3.5" />
@@ -637,6 +665,14 @@ export default function AiGovernancePage() {
             </div>
             <Link
               href={`/contact?topic=ai-governance&score=${readinessScore}`}
+              onClick={() =>
+                trackEvent({
+                  eventName: "cta_click",
+                  toolName: "ai-governance",
+                  elementId: "aigov_request_review_cta",
+                  elementLabel: "Request Governance Review",
+                })
+              }
               className="px-6 py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] dark:bg-gradient-to-r dark:from-[#b52bff] dark:to-[#00f0ff] text-white text-xs font-semibold transition-all shadow-md inline-flex items-center justify-center gap-2 shrink-0"
             >
               Request Governance Review <ArrowRight className="w-3.5 h-3.5" />
@@ -705,6 +741,14 @@ export default function AiGovernancePage() {
           <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-2">
             <Link
               href={`/contact?topic=ai-governance&score=${readinessScore}`}
+              onClick={() =>
+                trackEvent({
+                  eventName: "cta_click",
+                  toolName: "ai-governance",
+                  elementId: "aigov_book_audit_cta",
+                  elementLabel: "Book an AI Governance Audit",
+                })
+              }
               className="px-7 py-3.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] dark:bg-gradient-to-r dark:from-[#b52bff] dark:to-[#00f0ff] text-white font-semibold text-sm transition-all shadow-lg flex items-center justify-center gap-2"
             >
               Book an AI Governance Audit <ArrowRight className="w-4 h-4" />

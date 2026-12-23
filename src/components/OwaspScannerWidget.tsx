@@ -26,6 +26,7 @@ import {
 import type { OwaspScanResult, OwaspItem } from "@/app/api/owasp-scan/route";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { getScanQuota, recordScanUsage, MAX_FREE_SCANS_PER_MONTH, DEFAULT_SCAN_QUOTA } from "@/lib/scanQuota";
+import { trackEvent } from "@/lib/analytics";
 
 interface OwaspScannerWidgetProps {
   compact?: boolean;
@@ -86,6 +87,12 @@ export function OwaspScannerWidget({
     setResult(null);
     setLoading(true);
     setLoadingStep(0);
+    trackEvent({
+      eventName: "tool_scan_started",
+      toolName: "owasp-check",
+      elementId: overrideUrl ? "owasp_sample_click" : "owasp_run_scan_btn",
+      elementLabel: overrideUrl ? "Quick Sample Scan" : "Run OWASP Check",
+    });
 
     const stepInterval = setInterval(() => {
       setLoadingStep((prev) => (prev < loadingSteps.length - 1 ? prev + 1 : prev));
@@ -116,6 +123,12 @@ export function OwaspScannerWidget({
         setResult(data);
         const updated = recordScanUsage(target);
         setQuota(updated);
+        trackEvent({
+          eventName: "tool_scan_completed",
+          toolName: "owasp-check",
+          elementId: "owasp_scan_result",
+          elementLabel: `Grade ${data.grade || "completed"}`,
+        });
       }
     } catch {
       clearInterval(stepInterval);
@@ -361,7 +374,10 @@ export function OwaspScannerWidget({
                 {/* 1. Complete OWASP Checklist */}
                 <button
                   type="button"
-                  onClick={() => setActiveTab("checklist")}
+                  onClick={() => {
+                    setActiveTab("checklist");
+                    trackEvent({ eventName: "tab_switch", toolName: "owasp-check", elementId: "owasp_tab_checklist", elementLabel: "All 10 Risks Tab" });
+                  }}
                   className={`px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap border ${
                     activeTab === "checklist"
                       ? "bg-blue-500/15 text-blue-600 dark:text-[#00f0ff] border-blue-500/40 shadow-[0_0_15px_rgba(37,99,235,0.25)]"
@@ -375,7 +391,10 @@ export function OwaspScannerWidget({
                 {/* 2. Issues & Warnings */}
                 <button
                   type="button"
-                  onClick={() => setActiveTab("issues")}
+                  onClick={() => {
+                    setActiveTab("issues");
+                    trackEvent({ eventName: "tab_switch", toolName: "owasp-check", elementId: "owasp_tab_issues", elementLabel: "Vulnerabilities Tab" });
+                  }}
                   className={`px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap border ${
                     activeTab === "issues"
                       ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 shadow-[0_0_15px_rgba(244,63,94,0.25)]"
@@ -389,7 +408,10 @@ export function OwaspScannerWidget({
                 {/* 3. Passed Defences */}
                 <button
                   type="button"
-                  onClick={() => setActiveTab("passed")}
+                  onClick={() => {
+                    setActiveTab("passed");
+                    trackEvent({ eventName: "tab_switch", toolName: "owasp-check", elementId: "owasp_tab_passed", elementLabel: "Passed Tab" });
+                  }}
                   className={`px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap border ${
                     activeTab === "passed"
                       ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.25)]"
@@ -406,7 +428,10 @@ export function OwaspScannerWidget({
                 {/* 4. Remediation Blueprints */}
                 <button
                   type="button"
-                  onClick={() => setActiveTab("fixes")}
+                  onClick={() => {
+                    setActiveTab("fixes");
+                    trackEvent({ eventName: "tab_switch", toolName: "owasp-check", elementId: "owasp_tab_fixes", elementLabel: "Remediation Blueprints Tab" });
+                  }}
                   className={`px-3 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap border ${
                     activeTab === "fixes"
                       ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.25)]"
@@ -422,7 +447,10 @@ export function OwaspScannerWidget({
               <div className="flex items-center pl-2 shrink-0 border-l border-black/10 dark:border-white/10">
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    trackEvent({ eventName: "button_click", toolName: "owasp-check", elementId: "owasp_export_pdf", elementLabel: "Export PDF" });
+                    window.print();
+                  }}
                   className="px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap border border-black/5 dark:border-white/5"
                   title="Print or Export PDF Audit Report"
                 >
@@ -530,7 +558,12 @@ export function OwaspScannerWidget({
                             <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-black/5 dark:border-white/5">
                               <button
                                 type="button"
-                                onClick={() => setExpandedItem(isExpanded ? null : item.id)}
+                                onClick={() => {
+                                  setExpandedItem(isExpanded ? null : item.id);
+                                  if (!isExpanded) {
+                                    trackEvent({ eventName: "button_click", toolName: "owasp-check", elementId: `owasp_expand_${item.categoryCode.toLowerCase()}`, elementLabel: `Expand ${item.id}` });
+                                  }
+                                }}
                                 className="text-xs text-[#2563eb] dark:text-[#00f0ff] font-semibold flex items-center gap-1 cursor-pointer hover:underline"
                               >
                                 <span>{isExpanded ? "Hide Code Fix Blueprint" : "View Code Fix & References"}</span>
@@ -725,6 +758,12 @@ export function OwaspScannerWidget({
                   <button
                     type="button"
                     onClick={() => {
+                      trackEvent({
+                        eventName: "cta_click",
+                        toolName: "owasp-check",
+                        elementId: "owasp_remediation_cta",
+                        elementLabel: "Request OWASP Remediation",
+                      });
                       const query = new URLSearchParams({
                         domain: result.domain,
                         score: String(result.overallScore),

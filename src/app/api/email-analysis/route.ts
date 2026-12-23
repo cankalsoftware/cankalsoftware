@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { analyzeEmailBuffer, EmailAnalysisResult } from "@/lib/email-analysis";
 import { verifyRecaptchaToken } from "@/lib/recaptcha";
+import { incrementDailyToolCount } from "@/lib/serverAnalytics";
 
 export const maxDuration = 60; // 60 seconds timeout for DNS/redirect lookups
 
@@ -118,6 +119,7 @@ export async function POST(req: NextRequest) {
 
     // Run deep analysis
     const result: EmailAnalysisResult = await analyzeEmailBuffer(buffer, fileName, fileHint);
+    void incrementDailyToolCount("email-analysis", "completed");
 
     return NextResponse.json(result, {
       status: 200,
@@ -126,6 +128,7 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (err: unknown) {
+    void incrementDailyToolCount("email-analysis", "error");
     const message = err instanceof Error ? err.message : "Failed to analyze email";
     return NextResponse.json(
       { error: `Email analysis error: ${message}` },

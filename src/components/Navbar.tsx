@@ -22,6 +22,7 @@ import {
   BookOpen,
   Scale,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function Navbar() {
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -217,7 +218,15 @@ export function Navbar() {
                       <Link
                         key={idx}
                         href={tool.href}
-                        onClick={() => setToolsOpen(false)}
+                        onClick={() => {
+                          setToolsOpen(false);
+                          trackEvent({
+                            eventName: "cta_click",
+                            toolName: "navigation",
+                            elementId: `nav_tool_${tool.href.replace(/^\//, "").replace(/[^a-z0-9]+/gi, "_")}`,
+                            elementLabel: tool.name,
+                          });
+                        }}
                         className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors group"
                       >
                         <div className="w-8 h-8 rounded-lg bg-blue-500/10 dark:bg-white/5 flex items-center justify-center text-[#2563eb] dark:text-[#00f0ff] shrink-0 mt-0.5 group-hover:scale-105 transition-transform">

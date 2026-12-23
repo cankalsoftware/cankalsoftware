@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { trackFbEvent } from "@/components/MetaPixel";
+import { trackEvent } from "@/lib/analytics";
 
 function buildInitialMessage(searchParams: ReadonlyURLSearchParams): string {
   const domainParam = searchParams.get("domain") || "";
@@ -54,14 +55,18 @@ function buildInitialMessage(searchParams: ReadonlyURLSearchParams): string {
 
 function ContactFormContent({
   initialMessage,
+  sourceContext,
 }: {
   initialMessage: string;
+  sourceContext: string;
 }) {
   const [message, setMessage] = useState(initialMessage);
+  const [selectedSource, setSelectedSource] = useState(sourceContext);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleSelectService = (serviceName: string, rate: string) => {
+    setSelectedSource(`price-guide:${serviceName.slice(0, 48)}`);
     setMessage(
       `Hello Cankal Software,\n\nI would like to enquire about "${serviceName}" (${rate}) from your Price Guide.\n\nPlease let me know your availability and next steps.`
     );
@@ -106,6 +111,12 @@ function ContactFormContent({
         trackFbEvent("Lead", {
           content_name: "Contact Form Submission",
           status: "success",
+        });
+        trackEvent({
+          eventName: "form_submitted",
+          toolName: "contact",
+          elementId: "contact_submit_success",
+          elementLabel: selectedSource || "direct_contact",
         });
         form.reset();
       } else {
@@ -301,11 +312,20 @@ function ContactFormContent({
 function ContactFormWithParams() {
   const searchParams = useSearchParams();
   const initialMessage = buildInitialMessage(searchParams);
+  const sourceContext =
+    searchParams.get("service")
+      ? `service:${searchParams.get("service")?.slice(0, 48)}`
+      : searchParams.get("topic")
+      ? `topic:${searchParams.get("topic")?.slice(0, 32)}`
+      : searchParams.get("domain")
+      ? "scanner_remediation"
+      : "direct_contact";
 
   return (
     <ContactFormContent
       key={searchParams.toString()}
       initialMessage={initialMessage}
+      sourceContext={sourceContext}
     />
   );
 }

@@ -10,6 +10,7 @@ import { MetaPixel } from "@/components/MetaPixel";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { RecaptchaProvider } from "@/components/RecaptchaProvider";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { PageViewTracker } from "@/components/PageViewTracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -213,7 +214,35 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const headerList = await headers();
+  const nonce = headerList.get("x-nonce") ?? undefined;
+  const isAdminRoute = headerList.get("x-is-admin-route") === "1";
+
+  if (isAdminRoute) {
+    return (
+      <html
+        lang="en-GB"
+        suppressHydrationWarning
+        className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      >
+        <head>
+          <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+        </head>
+        <body suppressHydrationWarning className="min-h-full flex flex-col relative">
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <div className="bg-glow"></div>
+            <div className="bg-glow-2"></div>
+            <main className="flex-1 w-full relative z-10">{children}</main>
+          </ThemeProvider>
+        </body>
+      </html>
+    );
+  }
 
   return (
     <html
@@ -277,6 +306,7 @@ export default async function RootLayout({
             <Footer />
             <ScrollToTop />
             <CookieConsentBanner />
+            <PageViewTracker />
           </ThemeProvider>
         </RecaptchaProvider>
         {process.env.NEXT_PUBLIC_GA_ID && (

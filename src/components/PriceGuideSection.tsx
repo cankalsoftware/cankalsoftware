@@ -29,6 +29,7 @@ import {
   MANAGED_RETAINERS,
   CLOUD_HOSTING_PLANS,
 } from "@/data/priceGuide";
+import { trackEvent } from "@/lib/analytics";
 
 type AudienceFilter = "all" | "b2c" | "b2b";
 
@@ -61,11 +62,29 @@ export function PriceGuideSection({
       ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all border border-[#2563eb]/30 dark:border-[#00f0ff]/30 bg-[#2563eb]/10 dark:bg-[#00f0ff]/10 text-[#1e3a8a] dark:text-[#00f0ff] hover:bg-[#2563eb] hover:text-white dark:hover:bg-[#00f0ff] dark:hover:text-[#030014] cursor-pointer"
       : "inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all border border-[#2563eb]/30 dark:border-[#00f0ff]/30 bg-[#2563eb]/10 dark:bg-[#00f0ff]/10 text-[#1e3a8a] dark:text-[#00f0ff] hover:bg-[#2563eb] hover:text-white dark:hover:bg-[#00f0ff] dark:hover:text-[#030014] cursor-pointer";
 
+    const slug = serviceName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_|_$/g, "")
+      .slice(0, 48);
+
+    const handleEnquireClick = () => {
+      trackEvent({
+        eventName: "cta_click",
+        toolName: "price-guide",
+        elementId: `price_enquire_${slug}`,
+        elementLabel: serviceName.slice(0, 80),
+      });
+    };
+
     if (onSelectService) {
       return (
         <button
           type="button"
-          onClick={() => onSelectService(serviceName, rate)}
+          onClick={() => {
+            handleEnquireClick();
+            onSelectService(serviceName, rate);
+          }}
           className={baseClasses}
         >
           Enquire <ArrowRight className="w-3.5 h-3.5" />
@@ -78,7 +97,7 @@ export function PriceGuideSection({
     )}&price=${encodeURIComponent(rate)}#contact-form`;
 
     return (
-      <Link href={href} className={baseClasses}>
+      <Link href={href} onClick={handleEnquireClick} className={baseClasses}>
         Enquire <ArrowRight className="w-3.5 h-3.5" />
       </Link>
     );
@@ -145,7 +164,15 @@ export function PriceGuideSection({
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setAudience(option.id)}
+                onClick={() => {
+                  setAudience(option.id);
+                  trackEvent({
+                    eventName: "tab_switch",
+                    toolName: "price-guide",
+                    elementId: `price_filter_${option.id}`,
+                    elementLabel: option.label,
+                  });
+                }}
                 className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
                   isActive
                     ? "bg-[#2563eb] text-white shadow-md shadow-blue-500/20 dark:bg-gradient-to-r dark:from-[#b52bff] dark:to-[#00f0ff] dark:text-white"
@@ -167,6 +194,7 @@ export function PriceGuideSection({
         >
           <a
             href="#hourly-rates"
+            onClick={() => trackEvent({ eventName: "button_click", toolName: "price-guide", elementId: "price_jump_hourly", elementLabel: "Jump: Hourly Rates" })}
             className="rounded-full border border-black/10 dark:border-white/10 px-3.5 py-1.5 text-foreground/75 hover:border-[#2563eb]/40 dark:hover:border-[#00f0ff]/40 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors"
           >
             1. Hourly Rates
@@ -175,12 +203,14 @@ export function PriceGuideSection({
             <>
               <a
                 href="#project-packages"
+                onClick={() => trackEvent({ eventName: "button_click", toolName: "price-guide", elementId: "price_jump_packages", elementLabel: "Jump: Fixed-Price Packages" })}
                 className="rounded-full border border-black/10 dark:border-white/10 px-3.5 py-1.5 text-foreground/75 hover:border-[#2563eb]/40 dark:hover:border-[#00f0ff]/40 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors"
               >
                 2. Fixed-Price Packages
               </a>
               <a
                 href="#retainers-cloud"
+                onClick={() => trackEvent({ eventName: "button_click", toolName: "price-guide", elementId: "price_jump_retainers", elementLabel: "Jump: Retainers & Cloud" })}
                 className="rounded-full border border-black/10 dark:border-white/10 px-3.5 py-1.5 text-foreground/75 hover:border-[#2563eb]/40 dark:hover:border-[#00f0ff]/40 hover:text-[#2563eb] dark:hover:text-[#00f0ff] transition-colors"
               >
                 3. Retainers &amp; Cloud

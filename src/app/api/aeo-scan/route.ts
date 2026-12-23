@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRecaptchaToken } from "@/lib/recaptcha";
+import { incrementDailyToolCount } from "@/lib/serverAnalytics";
 
 export interface ScanResult {
   url: string;
@@ -837,8 +838,10 @@ Sitemap: ${origin}/sitemap.xml`;
       },
     };
 
+    void incrementDailyToolCount("aeo-scanner", "completed");
     return NextResponse.json(responsePayload);
   } catch (err: unknown) {
+    void incrementDailyToolCount("aeo-scanner", "error");
     const message = err instanceof Error ? err.message : "Internal Scanner Error";
     return NextResponse.json({ error: `Scanning failed: ${message}` }, { status: 500 });
   }

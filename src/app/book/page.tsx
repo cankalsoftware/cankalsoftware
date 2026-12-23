@@ -18,6 +18,7 @@ import {
   RotateCcw,
   KeyRound,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const BOOK_HIGHLIGHTS = [
   {
@@ -86,7 +87,18 @@ export default function BookPage() {
   );
 
   const toggleSection = (id: string) => {
-    setExpandedSections((prev) => ({ ...prev, [id]: !prev[id] }));
+    setExpandedSections((prev) => {
+      const nextOpen = !prev[id];
+      if (nextOpen) {
+        trackEvent({
+          eventName: "book_action",
+          toolName: "book",
+          elementId: `book_toc_open_${id}`,
+          elementLabel: `Open TOC: ${id}`,
+        });
+      }
+      return { ...prev, [id]: nextOpen };
+    });
   };
 
   const toggleAllSections = () => {
@@ -173,6 +185,7 @@ export default function BookPage() {
               </a>
               <Link
                 href="/contact?topic=book"
+                onClick={() => trackEvent({ eventName: "book_action", toolName: "book", elementId: "book_early_access_hero", elementLabel: "Early Access & Updates" })}
                 className="px-7 py-3.5 rounded-xl glass glass-hover font-semibold transition-all flex items-center justify-center gap-2 border border-black/10 dark:border-white/15"
               >
                 Register for Early Access &amp; Updates
@@ -193,7 +206,11 @@ export default function BookPage() {
               <button
                 type="button"
                 onClick={() =>
-                  setCoverSide((prev) => (prev === "front" ? "back" : "front"))
+                  setCoverSide((prev) => {
+                    const next = prev === "front" ? "back" : "front";
+                    trackEvent({ eventName: "book_action", toolName: "book", elementId: `book_cover_${next}`, elementLabel: `Cover: ${next}` });
+                    return next;
+                  })
                 }
                 aria-label={`Viewing ${coverSide} cover. Click to switch to ${
                   coverSide === "front" ? "back" : "front"
@@ -252,7 +269,10 @@ export default function BookPage() {
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => setCoverSide(item.id)}
+                      onClick={() => {
+                        setCoverSide(item.id);
+                        trackEvent({ eventName: "book_action", toolName: "book", elementId: `book_cover_${item.id}`, elementLabel: item.label });
+                      }}
                       className={`flex items-center gap-2.5 p-2 rounded-xl border transition-all cursor-pointer text-left ${
                         active
                           ? "glass border-[#2563eb] dark:border-[#00f0ff] shadow-md"
@@ -285,6 +305,7 @@ export default function BookPage() {
               <Link
                 href="/book/companion"
                 rel="nofollow"
+                onClick={() => trackEvent({ eventName: "book_action", toolName: "book", elementId: "book_companion_open", elementLabel: "Open Book Companion" })}
                 className="relative z-10 w-full flex items-center justify-between gap-3 p-3.5 rounded-xl glass glass-hover border border-[#2563eb]/30 dark:border-[#00f0ff]/30 transition-all group"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -554,6 +575,7 @@ export default function BookPage() {
           <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-2">
             <Link
               href="/contact?topic=book"
+              onClick={() => trackEvent({ eventName: "book_action", toolName: "book", elementId: "book_early_access_cta", elementLabel: "Register for Updates or Workshop" })}
               className="px-7 py-3.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] dark:bg-gradient-to-r dark:from-[#b52bff] dark:to-[#00f0ff] text-white font-semibold text-sm transition-all shadow-lg flex items-center justify-center gap-2"
             >
               Register for Updates or Workshop <ArrowRight className="w-4 h-4" />

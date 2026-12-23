@@ -20,6 +20,7 @@ import {
 import type { ScanResult } from "@/app/api/aeo-scan/route";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { getScanQuota, recordScanUsage, MAX_FREE_SCANS_PER_MONTH, DEFAULT_SCAN_QUOTA } from "@/lib/scanQuota";
+import { trackEvent } from "@/lib/analytics";
 
 export function AeoScannerWidget({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
@@ -64,6 +65,12 @@ export function AeoScannerWidget({ compact = false }: { compact?: boolean }) {
     setResult(null);
     setLoading(true);
     setLoadingStep(0);
+    trackEvent({
+      eventName: "tool_scan_started",
+      toolName: "aeo-scanner",
+      elementId: overrideUrl ? "aeo_sample_click" : "aeo_run_scan_btn",
+      elementLabel: overrideUrl ? "Quick Sample Scan" : "Run AI Audit",
+    });
 
     const stepInterval = setInterval(() => {
       setLoadingStep((prev) => (prev < loadingSteps.length - 1 ? prev + 1 : prev));
@@ -94,6 +101,12 @@ export function AeoScannerWidget({ compact = false }: { compact?: boolean }) {
         setResult(data);
         const updated = recordScanUsage(target);
         setQuota(updated);
+        trackEvent({
+          eventName: "tool_scan_completed",
+          toolName: "aeo-scanner",
+          elementId: "aeo_scan_result",
+          elementLabel: `Grade ${data.grade || "completed"}`,
+        });
       }
     } catch {
       clearInterval(stepInterval);
@@ -301,7 +314,15 @@ export function AeoScannerWidget({ compact = false }: { compact?: boolean }) {
 
                 <button
                   type="button"
-                  onClick={() => router.push(`/aeo-scanner?url=${encodeURIComponent(result.url)}`)}
+                  onClick={() => {
+                    trackEvent({
+                      eventName: "cta_click",
+                      toolName: "aeo-scanner",
+                      elementId: "aeo_view_guide_cta",
+                      elementLabel: "View Full Implementation Guide",
+                    });
+                    router.push(`/aeo-scanner?url=${encodeURIComponent(result.url)}`);
+                  }}
                   className="w-full md:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] dark:from-[#b52bff] dark:to-[#00f0ff] text-white text-xs md:text-sm font-semibold transition-all hover:opacity-95 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>View Full Implementation Guide</span>
@@ -385,11 +406,17 @@ export function AeoScannerWidget({ compact = false }: { compact?: boolean }) {
                 </div>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    trackEvent({
+                      eventName: "cta_click",
+                      toolName: "aeo-scanner",
+                      elementId: "aeo_contact_cta",
+                      elementLabel: "Get Expert Help & Consultation",
+                    });
                     router.push(
                       `/contact?subject=${encodeURIComponent(`AEO & AI Search Optimisation for ${result.domain}`)}`
-                    )
-                  }
+                    );
+                  }}
                   className="px-4 py-2 rounded-xl bg-white dark:bg-white/10 hover:bg-gray-100 dark:hover:bg-white/20 text-xs md:text-sm font-semibold border border-gray-200 dark:border-white/20 transition-all whitespace-nowrap cursor-pointer"
                 >
                   Get Expert Help & Consultation →
@@ -412,7 +439,15 @@ export function AeoScannerWidget({ compact = false }: { compact?: boolean }) {
             </div>
             <button
               type="button"
-              onClick={() => router.push("/aeo-scanner")}
+              onClick={() => {
+                trackEvent({
+                  eventName: "cta_click",
+                  toolName: "aeo-scanner",
+                  elementId: "aeo_explore_full_cta",
+                  elementLabel: "Explore Full Scanner & Free Guide",
+                });
+                router.push("/aeo-scanner");
+              }}
               className="hover:text-foreground font-medium transition-colors flex items-center gap-1 cursor-pointer"
             >
               Explore Full Scanner &amp; Free Guide <ExternalLink className="w-3 h-3" />

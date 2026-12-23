@@ -7,9 +7,37 @@ import { Cookie, ShieldCheck, Settings, Check, X, ChevronRight, Lock } from "luc
 
 declare global {
   interface Window {
-    dataLayer?: Object[];
-    gtag?: (...args: any[]) => void;
+    gtag?: (...args: unknown[]) => void;
   }
+}
+
+export const ANALYTICS_FLOW_KEY = "cankal_analytics_flow_id";
+export const ANALYTICS_STEP_KEY = "cankal_analytics_step_index";
+export const ANALYTICS_LAST_EVENT_KEY = "cankal_analytics_last_event";
+
+export function clearAnalyticsSessionStorage() {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.removeItem(ANALYTICS_FLOW_KEY);
+    sessionStorage.removeItem(ANALYTICS_STEP_KEY);
+    sessionStorage.removeItem(ANALYTICS_LAST_EVENT_KEY);
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+}
+
+export function notifyConsentUpdated(consent: {
+  necessary: boolean;
+  analytics: boolean;
+  marketing: boolean;
+}) {
+  if (typeof window === "undefined") return;
+  if (!consent.analytics) {
+    clearAnalyticsSessionStorage();
+  }
+  window.dispatchEvent(
+    new CustomEvent("cankal:consent-updated", { detail: consent })
+  );
 }
 
 export function CookieConsentBanner() {
@@ -38,13 +66,20 @@ export function CookieConsentBanner() {
           wait_for_update: 500,
         });
       }
-      setShowBanner(true);
+      const timer = window.setTimeout(() => setShowBanner(true), 0);
+      return () => window.clearTimeout(timer);
     } else {
       try {
         const parsed = JSON.parse(savedConsent);
         updateGoogleConsent(parsed.analytics, parsed.marketing);
+        notifyConsentUpdated({
+          necessary: true,
+          analytics: Boolean(parsed.analytics),
+          marketing: Boolean(parsed.marketing),
+        });
       } catch {
-        setShowBanner(true);
+        const timer = window.setTimeout(() => setShowBanner(true), 0);
+        return () => window.clearTimeout(timer);
       }
     }
   }, []);
@@ -70,6 +105,7 @@ export function CookieConsentBanner() {
     const consent = { necessary: true, analytics: true, marketing: true, timestamp: new Date().toISOString() };
     localStorage.setItem("cankal_cookie_consent_v2", JSON.stringify(consent));
     updateGoogleConsent(true, true);
+    notifyConsentUpdated(consent);
     setShowBanner(false);
     setShowPreferences(false);
   };
@@ -78,6 +114,7 @@ export function CookieConsentBanner() {
     const consent = { necessary: true, analytics: false, marketing: false, timestamp: new Date().toISOString() };
     localStorage.setItem("cankal_cookie_consent_v2", JSON.stringify(consent));
     updateGoogleConsent(false, false);
+    notifyConsentUpdated(consent);
     setShowBanner(false);
     setShowPreferences(false);
   };
@@ -91,6 +128,7 @@ export function CookieConsentBanner() {
     };
     localStorage.setItem("cankal_cookie_consent_v2", JSON.stringify(consent));
     updateGoogleConsent(analyticsConsent, marketingConsent);
+    notifyConsentUpdated(consent);
     setShowBanner(false);
     setShowPreferences(false);
   };
@@ -126,7 +164,7 @@ export function CookieConsentBanner() {
 
               {/* Description */}
               <p className="text-xs text-muted-foreground leading-relaxed">
-                We use strictly necessary cookies to ensure site functionality, and optional privacy-friendly Google Analytics &amp; Meta conversion pixels to understand tool usage. We respect your choice under UK GDPR and Google Consent Mode v2.
+                We use strictly necessary cookies to ensure site functionality, and optional privacy-friendly first-party anonymised tool usage analytics, Google Analytics 4, and Meta conversion pixels to understand how visitors move through our tools. We respect your choice under UK GDPR, UK PECR, and Google Consent Mode v2.
               </p>
 
               {/* Preferences Drawer */}
@@ -148,8 +186,8 @@ export function CookieConsentBanner() {
 
                   <div className="flex items-center justify-between p-3 rounded-xl bg-black/5 dark:bg-white/5 text-xs">
                     <div className="space-y-0.5 pr-2">
-                      <span className="font-bold text-foreground block">Google Analytics 4</span>
-                      <span className="text-[11px] text-muted-foreground">Aggregated, anonymous telemetry to measure tool visits.</span>
+                      <span className="font-bold text-foreground block">Website &amp; Tool Usage Analytics (First-Party &amp; GA4)</span>
+                      <span className="text-[11px] text-muted-foreground">Helps us understand which free tools and buttons are used and how visitors move between pages, using anonymised non-personal identifiers only. Never collects names, emails, or scanned contents.</span>
                     </div>
                     <input
                       type="checkbox"

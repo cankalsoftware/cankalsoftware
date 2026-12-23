@@ -105,6 +105,22 @@ const nextConfig: NextConfig = {
         source: "/api/book-companion/:path*",
         headers: companionNoIndexHeaders,
       },
+      {
+        source: "/admin",
+        headers: companionNoIndexHeaders,
+      },
+      {
+        source: "/admin/:path*",
+        headers: companionNoIndexHeaders,
+      },
+      {
+        source: "/api/admin/:path*",
+        headers: companionNoIndexHeaders,
+      },
+      {
+        source: "/api/analytics/:path*",
+        headers: companionNoIndexHeaders,
+      },
     ];
   },
 };

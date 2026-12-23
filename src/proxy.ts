@@ -1,7 +1,17 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+import {
+  getSupabaseAnonKey,
+  getSupabaseUrl,
+  isAdminEmailAllowed,
+} from "@/lib/supabaseServer";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdminLogin = pathname === "/admin/login";
+
   // Generate a cryptographically secure random UUID nonce for this request
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
@@ -31,14 +41,65 @@ export function proxy(request: NextRequest) {
   // Set CSP and x-nonce on internal request headers so Next.js SSR can extract and stamp the nonce on runtime scripts
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("x-is-admin-route", isAdminRoute ? "1" : "0");
   requestHeaders.set("Content-Security-Policy", cspHeader);
 
   // Initialize response with updated request headers
-  const response = NextResponse.next({
+  let response = NextResponse.next({
     request: {
       headers: requestHeaders,
     },
   });
+
+  // Protect /admin/* (except /admin/login) before page rendering — zero cost on public routes
+  if (isAdminRoute && !isAdminLogin) {
+    const supabaseUrl = getSupabaseUrl();
+    const supabaseAnonKey = getSupabaseAnonKey();
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      const loginUrl = new URL("/admin/login", request.url);
+      response = NextResponse.redirect(loginUrl);
+    } else {
+      const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value }) => {
+              request.cookies.set(name, value);
+            });
+            response = NextResponse.next({
+              request: { headers: requestHeaders },
+            });
+            cookiesToSet.forEach(({ name, value, options }) => {
+              response.cookies.set(name, value, {
+                ...options,
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                path: "/",
+              });
+            });
+          },
+        },
+      });
+
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user?.email || !isAdminEmailAllowed(user.email)) {
+        const loginUrl = new URL("/admin/login", request.url);
+        response = NextResponse.redirect(loginUrl);
+      }
+    }
+  }
+
+  if (isAdminRoute) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+    response.headers.set("Cache-Control", "private, no-store, max-age=0");
+  }
 
   // Set CSP on outgoing response headers for browsers & security scanners
   response.headers.set("Content-Security-Policy", cspHeader);

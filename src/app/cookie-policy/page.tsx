@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Cookie, ShieldCheck, Settings, ArrowRight } from "lucide-react";
 
 export default function CookiePolicyPage() {
-  const lastUpdated = "October 3, 2026";
+  const lastUpdated = "23 December 2026";
 
   const cookieInventory = [
     {
@@ -13,11 +13,32 @@ export default function CookiePolicyPage() {
       duration: "1 Year",
     },
     {
+      name: "cankal_cookie_consent_v2",
+      provider: "cankalsoftware.com (Local Storage)",
+      type: "Essential / Necessary",
+      purpose: "Records your UK PECR and Google Consent Mode v2 cookie preferences.",
+      duration: "Persistent (until cleared)",
+    },
+    {
       name: "cankal_monthly_scan_quota",
       provider: "cankalsoftware.com (Local Storage)",
       type: "Essential / Functional",
       purpose: "Maintains anonymous monthly free scan count (max 10 scans/month) on the user's browser without tracking personal data.",
       duration: "Monthly Reset",
+    },
+    {
+      name: "cankal_analytics_flow_id",
+      provider: "cankalsoftware.com (Session Storage)",
+      type: "Analytics / Opt-In",
+      purpose: "Random, non-personal identifier created only after Analytics consent is granted to measure anonymised button clicks and page-to-page navigation sequences.",
+      duration: "Current browser tab",
+    },
+    {
+      name: "cankal_analytics_step_index, cankal_analytics_last_event",
+      provider: "cankalsoftware.com (Session Storage)",
+      type: "Analytics / Opt-In",
+      purpose: "Maintains sequence order of anonymised clicks within the active tab to improve tool navigation flows.",
+      duration: "Current browser tab",
     },
     {
       name: "_ga, _ga_*",
@@ -102,7 +123,7 @@ export default function CookiePolicyPage() {
                 B. Performance &amp; Analytics Cookies
               </h3>
               <p className="text-xs md:text-sm text-muted-foreground">
-                These cookies allow us to count page visits, analyse user journeys, and measure usage of our free tools (AEO Scanner, Website Health Audit, Vulnerability Check &amp; OWASP Top 10 Audit) using Google Analytics 4. All data is collected in an aggregated, anonymous format.
+                With your explicit opt-in consent under UK PECR and Google Consent Mode v2, we use first-party anonymised tool &amp; on-page navigation analytics (hosted in Europe — London, UK) alongside Google Analytics 4 to understand which free tools and buttons are used and how visitors navigate between pages. All data is collected in an aggregated, non-personal format without storing names, email addresses, IP addresses, or scanned contents.
               </p>
             </div>
 
@@ -116,6 +137,9 @@ export default function CookiePolicyPage() {
               </p>
             </div>
           </div>
+          <p className="text-xs text-muted-foreground">
+            <strong>Note on Administrative Cookies:</strong> Authentication session cookies (<code className="font-mono">sb-*</code>) are used exclusively by authorised company staff accessing private administrative routes and are never set for public website visitors.
+          </p>
         </section>
 
         {/* Section 3 */}
@@ -153,6 +177,9 @@ export default function CookiePolicyPage() {
               </table>
             </div>
           </div>
+          <p className="text-xs text-muted-foreground">
+            <strong>Note on Administrative Cookies:</strong> Authentication session cookies (<code className="font-mono">sb-*</code>) are used exclusively by authorised company staff accessing private administrative routes and are never set for public website visitors.
+          </p>
         </section>
 
         {/* Section 4 */}
@@ -170,7 +197,7 @@ export default function CookiePolicyPage() {
             <li><strong>Microsoft Edge:</strong> Settings &gt; Cookies and site permissions &gt; Manage and delete cookies</li>
           </ul>
           <p className="text-muted-foreground text-xs pt-2">
-            Please note that disabling strictly necessary cookies may impact the display or functionality of certain features on our website.
+            You can update or withdraw your consent at any time directly on our website by clicking the floating cookie settings button in the bottom-left corner of your screen. When Analytics consent is withdrawn, our first-party session flow identifiers are cleared immediately. Please note that disabling strictly necessary cookies may impact the display or functionality of certain features on our website.
           </p>
         </section>
 

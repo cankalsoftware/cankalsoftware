@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRecaptchaToken } from "@/lib/recaptcha";
+import { incrementDailyToolCount } from "@/lib/serverAnalytics";
 
 export interface OwaspItem {
   id: string; // e.g. "A01:2026", "A02:2026"
@@ -842,8 +843,10 @@ export function proxy(request: NextRequest) {
       remediationSnippets,
     };
 
+    void incrementDailyToolCount("owasp-check", "completed");
     return NextResponse.json(result);
   } catch (error: unknown) {
+    void incrementDailyToolCount("owasp-check", "error");
     console.error("OWASP scan error:", error);
     return NextResponse.json(
       { error: "An unexpected error occurred while executing the OWASP security audit." },

@@ -42,6 +42,7 @@ import {
   MAX_FREE_SCANS_PER_MONTH,
   DEFAULT_SCAN_QUOTA,
 } from "@/lib/scanQuota";
+import { trackEvent } from "@/lib/analytics";
 
 interface HealthScannerWidgetProps {
   compact?: boolean;
@@ -103,6 +104,12 @@ export function HealthScannerWidget({
     setResult(null);
     setLoading(true);
     setLoadingStep(0);
+    trackEvent({
+      eventName: "tool_scan_started",
+      toolName: "health-check",
+      elementId: overrideUrl ? "health_sample_click" : "health_run_scan_btn",
+      elementLabel: overrideUrl ? "Quick Inspect Sample" : "Inspect Website Health",
+    });
 
     const stepInterval = setInterval(() => {
       setLoadingStep((prev) => (prev < loadingSteps.length - 1 ? prev + 1 : prev));
@@ -133,6 +140,12 @@ export function HealthScannerWidget({
         setResult(data);
         const updated = recordScanUsage(target);
         setQuota(updated);
+        trackEvent({
+          eventName: "tool_scan_completed",
+          toolName: "health-check",
+          elementId: "health_scan_result",
+          elementLabel: `Grade ${data.grade || "completed"}`,
+        });
 
         // Smoothly bring the top of the results into view (anchored on score and tab bar)
         setTimeout(() => {
@@ -153,6 +166,12 @@ export function HealthScannerWidget({
 
   const handleTabChange = (tabId: typeof activeTab) => {
     setActiveTab(tabId);
+    trackEvent({
+      eventName: "tab_switch",
+      toolName: "health-check",
+      elementId: `health_tab_${tabId}`,
+      elementLabel: `Tab: ${tabId}`,
+    });
     // Ensure the page stays anchored at the tab menu so user does not jump to bottom or get lost
     if (tabMenuRef.current) {
       const rect = tabMenuRef.current.getBoundingClientRect();
@@ -353,7 +372,15 @@ export function HealthScannerWidget({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    trackEvent({
+                      eventName: "button_click",
+                      toolName: "health-check",
+                      elementId: "health_print_report",
+                      elementLabel: "Print Report",
+                    });
+                    window.print();
+                  }}
                   className="px-3.5 py-2 rounded-xl bg-secondary/60 hover:bg-secondary border border-white/10 text-xs font-medium text-muted-foreground hover:text-foreground transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
@@ -362,6 +389,12 @@ export function HealthScannerWidget({
                 <button
                   type="button"
                   onClick={() => {
+                    trackEvent({
+                      eventName: "button_click",
+                      toolName: "health-check",
+                      elementId: "health_new_audit",
+                      elementLabel: "New Audit",
+                    });
                     setResult(null);
                     setUrl("");
                   }}
@@ -688,7 +721,15 @@ export function HealthScannerWidget({
                       </div>
                       <button
                         type="button"
-                        onClick={() => router.push(result.sisterToolRecommendations[0].link)}
+                        onClick={() => {
+                          trackEvent({
+                            eventName: "cta_click",
+                            toolName: "health-check",
+                            elementId: "health_sister_tool_cta",
+                            elementLabel: "Launch Sister Tool",
+                          });
+                          router.push(result.sisterToolRecommendations[0].link);
+                        }}
                         className="px-4 py-2 rounded-xl bg-[#00f0ff] text-black font-semibold text-xs flex items-center gap-1.5 hover:opacity-90 transition-all shrink-0 cursor-pointer"
                       >
                         Launch Sister Tool
@@ -1423,7 +1464,15 @@ export function HealthScannerWidget({
               </div>
               <button
                 type="button"
-                onClick={() => router.push(`/contact?service=web-health-audit&domain=${encodeURIComponent(result.domain)}`)}
+                onClick={() => {
+                  trackEvent({
+                    eventName: "cta_click",
+                    toolName: "health-check",
+                    elementId: "health_remediation_cta",
+                    elementLabel: "Schedule Architecture Review",
+                  });
+                  router.push(`/contact?service=web-health-audit&domain=${encodeURIComponent(result.domain)}`);
+                }}
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#00f0ff] to-[#7000ff] text-black font-semibold text-sm hover:opacity-90 transition-all shadow-lg shadow-[#00f0ff]/20 shrink-0 cursor-pointer flex items-center gap-2"
               >
                 Schedule Architecture Review

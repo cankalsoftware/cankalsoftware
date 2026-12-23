@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { incrementDailyToolCount } from "@/lib/serverAnalytics";
 
 export interface HealthScanResult {
   url: string;
@@ -1564,8 +1565,10 @@ export function proxy(request: NextRequest) {
       sisterToolRecommendations,
     };
 
+    void incrementDailyToolCount("health-check", "completed");
     return NextResponse.json(result);
   } catch (err: unknown) {
+    void incrementDailyToolCount("health-check", "error");
     const errorMsg = err instanceof Error ? err.message : String(err);
     return NextResponse.json(
       { error: `Website health scanner encountered an error: ${errorMsg}` },

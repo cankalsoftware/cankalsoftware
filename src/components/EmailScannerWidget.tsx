@@ -32,6 +32,7 @@ import {
   FileCheck2,
 } from "lucide-react";
 import type { EmailAnalysisResult } from "@/lib/email-analysis";
+import { trackEvent } from "@/lib/analytics";
 
 export function EmailScannerWidget() {
   const [inputMode, setInputMode] = useState<"upload" | "paste">("upload");
@@ -93,6 +94,12 @@ export function EmailScannerWidget() {
     setError(null);
     setLoading(true);
     setLoadingStep(0);
+    trackEvent({
+      eventName: "tool_scan_started",
+      toolName: "email-analysis",
+      elementId: options?.isSample ? "email_sample_demo" : "email_analyse_btn",
+      elementLabel: options?.isSample ? "Load Phishing Sample Demo" : `Analyse (${inputMode})`,
+    });
 
     const stepInterval = setInterval(() => {
       setLoadingStep((prev) => (prev < loadingSteps.length - 1 ? prev + 1 : prev));
@@ -143,6 +150,12 @@ export function EmailScannerWidget() {
 
       setResult(data);
       setActiveTab("verdict");
+      trackEvent({
+        eventName: "tool_scan_completed",
+        toolName: "email-analysis",
+        elementId: "email_scan_result",
+        elementLabel: `Completed (${options?.isSample ? "sample" : inputMode})`,
+      });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Failed to analyze email.";
       setError(msg);
@@ -210,6 +223,7 @@ export function EmailScannerWidget() {
               onClick={() => {
                 setInputMode("upload");
                 setError(null);
+                trackEvent({ eventName: "tab_switch", toolName: "email-analysis", elementId: "email_mode_upload", elementLabel: "Upload Mode" });
               }}
               className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
                 inputMode === "upload"
@@ -224,6 +238,7 @@ export function EmailScannerWidget() {
               onClick={() => {
                 setInputMode("paste");
                 setError(null);
+                trackEvent({ eventName: "tab_switch", toolName: "email-analysis", elementId: "email_mode_paste", elementLabel: "Paste Mode" });
               }}
               className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
                 inputMode === "paste"
@@ -410,7 +425,10 @@ export function EmailScannerWidget() {
               {/* Toolbar Controls */}
               <div className="flex items-center gap-2 self-start sm:self-auto">
                 <button
-                  onClick={() => setDefangedView(!defangedView)}
+                  onClick={() => {
+                    trackEvent({ eventName: "button_click", toolName: "email-analysis", elementId: "email_toggle_defang", elementLabel: defangedView ? "Show Original" : "Defang Mode" });
+                    setDefangedView(!defangedView);
+                  }}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer flex items-center gap-1.5 ${
                     defangedView
                       ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
@@ -423,7 +441,10 @@ export function EmailScannerWidget() {
                 </button>
 
                 <button
-                  onClick={() => copyToClipboard(result.rawEmailContent)}
+                  onClick={() => {
+                    trackEvent({ eventName: "button_click", toolName: "email-analysis", elementId: "email_copy_raw", elementLabel: "Copy Raw Content" });
+                    copyToClipboard(result.rawEmailContent);
+                  }}
                   className="px-3 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border)] bg-black/5 dark:bg-white/5 hover:bg-black/10 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   {copiedRaw ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -471,7 +492,10 @@ export function EmailScannerWidget() {
               ].map((tab) => (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                  onClick={() => {
+                    setActiveTab(tab.id as typeof activeTab);
+                    trackEvent({ eventName: "tab_switch", toolName: "email-analysis", elementId: `email_tab_${tab.id}`, elementLabel: `Tab: ${tab.id}` });
+                  }}
                   className={`px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
                     activeTab === tab.id
                       ? "bg-gradient-to-r from-[#2563eb] to-[#7c3aed] dark:from-[#00f0ff] dark:to-[#b52bff] text-white dark:text-black shadow-md"

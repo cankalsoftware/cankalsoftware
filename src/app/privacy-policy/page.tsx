@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ShieldCheck, Mail, Lock, FileText, ArrowRight } from "lucide-react";
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = "October 3, 2026";
+  const lastUpdated = "23 December 2026";
 
   return (
     <div className="pt-4 pb-12 md:pt-6 md:pb-16 max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
@@ -57,6 +57,9 @@ export default function PrivacyPolicyPage() {
               <strong>Free Tool Usage Data (AEO, Website Health, CVE &amp; OWASP Scanners):</strong> When you use our public tools (such as the AEO Scanner, Website Health &amp; Structure Audit, Vulnerability Check, or 2026 OWASP Top 10 Audit), you input public website domains or URLs. <em>Note: Our scanners perform passive, read-only analysis of public HTTP response headers, DOM semantics, and HTML entirely in-memory. We do not store, harvest, or monetise scanned website contents or discovered vulnerabilities for unauthorised third parties.</em>
             </li>
             <li>
+              <strong>Anonymised Tool Usage &amp; On-Page Movement Analytics:</strong> Only where you grant optional Analytics consent under UK PECR, we collect anonymised page views, button clicks, tab switches, and sequential navigation steps using a temporary, random per-tab identifier (<code className="font-mono text-xs">sessionStorage</code>) cleared automatically when your tab closes. Separately, our diagnostic API endpoints maintain strictly anonymous, cookieless server-side daily aggregate counters (date, tool name, and total count only). We <strong>never</strong> store names, email addresses, raw IP addresses, scanned URLs/domains, or uploaded email contents in our analytics records.
+            </li>
+            <li>
               <strong>Automated Telemetry &amp; Device Information:</strong> Standard server logs, anonymised IP addresses, browser specifications, operating system details, timestamps, and referral paths captured via Google Analytics 4, Microsoft Bing Webmaster Tools, and server diagnostics.
             </li>
             <li>
@@ -81,15 +84,15 @@ export default function PrivacyPolicyPage() {
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-1">
-              <h4 className="font-bold text-foreground text-sm">B. Legitimate Interests</h4>
+              <h4 className="font-bold text-foreground text-sm">B. Legitimate Interests (Art. 6(1)(f))</h4>
               <p className="text-xs text-muted-foreground">
-                To protect our infrastructure from cyberattacks, optimise scanner performance, and provide responsive customer service.
+                To protect our infrastructure from cyberattacks, maintain strictly anonymous cookieless server-side daily tool-run counters for reliability and capacity planning, and provide responsive customer service.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-1">
-              <h4 className="font-bold text-foreground text-sm">C. Consent</h4>
+              <h4 className="font-bold text-foreground text-sm">C. Consent (Art. 6(1)(a) &amp; UK PECR Reg. 6)</h4>
               <p className="text-xs text-muted-foreground">
-                Where you explicitly opt into non-essential analytics or advertising cookies (e.g. Meta Pixel conversion tracking).
+                Where you explicitly opt into optional analytics or advertising cookies (including first-party anonymised on-page movement analytics, Google Analytics 4, and Meta Pixel conversion attribution).
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-1">
@@ -111,6 +114,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
             <li><strong>Cloud Hosting &amp; Infrastructure:</strong> Sovereign enterprise UK and European cloud infrastructure and data centres.</li>
+            <li><strong>First-Party Analytics Database &amp; Admin Auth:</strong> Supabase Inc. (hosted in Europe — London <code className="font-mono text-xs">eu-west-2</code> region) for UK-resident PostgreSQL storage of anonymised website interaction telemetry and private staff authentication under Data Processing Agreement safeguards.</li>
             <li><strong>Email &amp; Communications:</strong> Authenticated SMTP relays and transactional email providers (e.g. Nodemailer) for direct enquiry handling.</li>
             <li><strong>Search Engine &amp; Webmaster Analytics:</strong> Microsoft Corporation (Bing Webmaster Tools &amp; Microsoft Analytics) and Google LLC (Google Analytics 4 &amp; Google Search Console) for website indexing diagnostics and anonymous usage insights.</li>
             <li><strong>Security &amp; Abuse Prevention:</strong> Google LLC (reCAPTCHA v3 bot verification).</li>
@@ -138,7 +142,7 @@ export default function PrivacyPolicyPage() {
             6. Data Retention &amp; Security Standards
           </h2>
           <p className="text-muted-foreground">
-            We retain personal communication records only for as long as necessary to fulfil the business purposes for which they were collected or to comply with statutory accounting requirements (e.g. 6 years for financial transaction invoices).
+            We retain personal communication records only for as long as necessary to fulfil the business purposes for which they were collected or to comply with statutory accounting requirements (e.g. 6 years for financial transaction invoices). Granular anonymised interaction events in our first-party analytics store are subject to a <strong>12-month (365-day) rolling retention period</strong>, after which individual event rows are automatically purged and only non-personal daily aggregate counts are retained.
           </p>
           <p className="text-muted-foreground">
             We employ enterprise-grade technical and organisational security measures, including TLS 1.3 encryption in transit, strict Content-Security-Policies, role-based access control, and adherence to UK NCSC Cyber Essentials guidelines.

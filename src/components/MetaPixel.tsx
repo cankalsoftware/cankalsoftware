@@ -21,12 +21,13 @@ export function MetaPixel({ pixelId, nonce }: { pixelId?: string; nonce?: string
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname?.startsWith("/admin")) return;
     if (pixelId && typeof window !== "undefined" && typeof window.fbq === "function") {
       window.fbq("track", "PageView");
     }
   }, [pathname, pixelId]);
 
-  if (!pixelId) return null;
+  if (!pixelId || pathname?.startsWith("/admin")) return null;
 
   return (
     <>
