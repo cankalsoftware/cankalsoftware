@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ShieldCheck, Mail, Lock, FileText, ArrowRight } from "lucide-react";
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = "23 December 2026";
+  const lastUpdated = "31 December 2026";
 
   return (
     <div className="pt-4 pb-12 md:pt-6 md:pb-16 max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
               <strong>Free Tool Usage Data (AEO, Website Health, CVE &amp; OWASP Scanners):</strong> When you use our public tools (such as the AEO Scanner, Website Health &amp; Structure Audit, Vulnerability Check, or 2026 OWASP Top 10 Audit), you input public website domains or URLs. <em>Note: Our scanners perform passive, read-only analysis of public HTTP response headers, DOM semantics, and HTML entirely in-memory. We do not store, harvest, or monetise scanned website contents or discovered vulnerabilities for unauthorised third parties.</em>
             </li>
             <li>
-              <strong>Anonymised Tool Usage &amp; On-Page Movement Analytics:</strong> Only where you grant optional Analytics consent under UK PECR, we collect anonymised page views, button clicks, tab switches, and sequential navigation steps using a temporary, random per-tab identifier (<code className="font-mono text-xs">sessionStorage</code>) cleared automatically when your tab closes. Separately, our diagnostic API endpoints maintain strictly anonymous, cookieless server-side daily aggregate counters (date, tool name, and total count only). We <strong>never</strong> store names, email addresses, raw IP addresses, scanned URLs/domains, or uploaded email contents in our analytics records.
+              <strong>Anonymised Tool Usage &amp; On-Page Movement Analytics:</strong> We maintain strictly anonymous, cookieless server-side daily aggregate counters (date, tool name, page path, button/event ID, and total count only) without reading or writing browser tracking storage and without storing IP addresses, session IDs, or personal data. Separately, only where you grant optional Analytics consent under UK PECR, we also record anonymised sequential navigation steps using a temporary, random per-tab identifier (<code className="font-mono text-xs">sessionStorage</code>) cleared automatically when your tab closes. We <strong>never</strong> store names, email addresses, raw IP addresses, scanned URLs/domains, or uploaded email contents in our analytics records.
             </li>
             <li>
               <strong>Automated Telemetry &amp; Device Information:</strong> Standard server logs, anonymised IP addresses, browser specifications, operating system details, timestamps, and referral paths captured via Google Analytics 4, Microsoft Bing Webmaster Tools, and server diagnostics.
@@ -86,13 +86,13 @@ export default function PrivacyPolicyPage() {
             <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-1">
               <h4 className="font-bold text-foreground text-sm">B. Legitimate Interests (Art. 6(1)(f))</h4>
               <p className="text-xs text-muted-foreground">
-                To protect our infrastructure from cyberattacks, maintain strictly anonymous cookieless server-side daily tool-run counters for reliability and capacity planning, and provide responsive customer service.
+                To protect our infrastructure from cyberattacks, maintain strictly anonymous, cookieless, zero-ID daily aggregate counts of tool runs and button clicks (zero browser storage, zero IP, zero PII) for service reliability and UX improvement, and provide responsive customer service.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-1">
               <h4 className="font-bold text-foreground text-sm">C. Consent (Art. 6(1)(a) &amp; UK PECR Reg. 6)</h4>
               <p className="text-xs text-muted-foreground">
-                Where you explicitly opt into optional analytics or advertising cookies (including first-party anonymised on-page movement analytics, Google Analytics 4, and Meta Pixel conversion attribution).
+                Where you explicitly opt into optional analytics or advertising cookies (including per-tab <code className="font-mono text-[11px]">sessionStorage</code> movement flows, Google Analytics 4, and Meta Pixel conversion attribution).
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-1">

@@ -26,6 +26,16 @@ interface DailyToolCountRow {
   total_count: number;
 }
 
+interface DailyElementCountRow {
+  event_date: string;
+  tool_name: string;
+  page_path: string;
+  event_name: string;
+  element_id: string;
+  element_label: string;
+  total_count: number;
+}
+
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 function getLondonDateString(date: Date): string {
@@ -110,7 +120,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    // 1. Query cookieless server-side daily tool aggregates
+    // 1. Cookieless server-side daily tool API aggregates
     let serverCountsQuery = supabase
       .from("analytics_daily_tool_counts")
       .select("event_date, tool_name, outcome, total_count")
@@ -122,7 +132,20 @@ export async function GET(req: NextRequest) {
       serverCountsQuery = serverCountsQuery.eq("tool_name", toolFilter);
     }
 
-    // 2. Query consented interaction events (bounded safely at 50k rows for Phase 1)
+    // 2. Cookieless daily element/button aggregate counts (100% of visitors, zero IDs/PII)
+    let elementCountsQuery = supabase
+      .from("analytics_daily_element_counts")
+      .select("event_date, tool_name, page_path, event_name, element_id, element_label, total_count")
+      .gte("event_date", fromDate)
+      .lte("event_date", toDate)
+      .order("event_date", { ascending: true })
+      .limit(50000);
+
+    if (toolFilter !== "all") {
+      elementCountsQuery = elementCountsQuery.eq("tool_name", toolFilter);
+    }
+
+    // 3. Opt-in consented interaction & movement flow events
     let eventsQuery = supabase
       .from("analytics_events")
       .select(
@@ -137,9 +160,9 @@ export async function GET(req: NextRequest) {
       eventsQuery = eventsQuery.eq("tool_name", toolFilter);
     }
 
-    // 3. Also load unfiltered recent tool names for the dropdown
-    const [countsRes, eventsRes] = await Promise.all([
+    const [countsRes, elementCountsRes, eventsRes] = await Promise.all([
       serverCountsQuery,
+      elementCountsQuery,
       eventsQuery,
     ]);
 
@@ -156,10 +179,16 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    // Graceful fallback if analytics_daily_element_counts SQL migration has not been executed yet
+    const elementCountsTableReady = !elementCountsRes.error;
+    const dailyElementCounts = elementCountsTableReady
+      ? ((elementCountsRes.data || []) as DailyElementCountRow[])
+      : [];
+
     const serverCounts = (countsRes.data || []) as DailyToolCountRow[];
     const events = (eventsRes.data || []) as AnalyticsEventRow[];
 
-    // Fetch distinct flows' sequences when building post-tool transitions if toolFilter is active
+    // Fetch unfiltered flow sequences when building post-tool transitions if toolFilter is active
     let journeyEvents = events;
     if (toolFilter !== "all" || journeyFrom !== "all") {
       const { data: fullEvents } = await supabase
@@ -184,6 +213,8 @@ export async function GET(req: NextRequest) {
       {
         date: string;
         serverScans: number;
+        allVisitorClicks: number;
+        allVisitorPageViews: number;
         consentedEvents: number;
         consentedScans: number;
         ctaClicks: number;
@@ -195,6 +226,8 @@ export async function GET(req: NextRequest) {
       dailyMap.set(d, {
         date: d,
         serverScans: 0,
+        allVisitorClicks: 0,
+        allVisitorPageViews: 0,
         consentedEvents: 0,
         consentedScans: 0,
         ctaClicks: 0,
@@ -209,6 +242,9 @@ export async function GET(req: NextRequest) {
         toolName: string;
         serverScans: number;
         serverErrors: number;
+        allVisitorPageViews: number;
+        allVisitorCtaClicks: number;
+        allVisitorButtonClicks: number;
         consentedPageViews: number;
         consentedScans: number;
         ctaClicks: number;
@@ -224,6 +260,9 @@ export async function GET(req: NextRequest) {
           toolName: name,
           serverScans: 0,
           serverErrors: 0,
+          allVisitorPageViews: 0,
+          allVisitorCtaClicks: 0,
+          allVisitorButtonClicks: 0,
           consentedPageViews: 0,
           consentedScans: 0,
           ctaClicks: 0,
@@ -252,7 +291,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // Element leaderboard, flows, conversions
+    // Track aggregates & leaderboard
     const flowIds = new Set<string>();
     const elementMap = new Map<
       string,
@@ -274,10 +313,72 @@ export async function GET(req: NextRequest) {
     const deviceCounts = new Map<string, number>();
     const referrerCounts = new Map<string, number>();
 
+    let totalAllVisitorClicks = 0;
+    let totalAllVisitorPageViews = 0;
+    let totalAllVisitorCtaClicks = 0;
+    let allVisitorConversions = 0;
+
     let totalCtaClicks = 0;
-    let contactConversions = 0;
+    let consentedConversions = 0;
     let totalElementClicks = 0;
 
+    // Aggregate from cookieless analytics_daily_element_counts when available
+    if (elementCountsTableReady) {
+      for (const row of dailyElementCounts) {
+        const tName = row.tool_name || "other";
+        availableToolsSet.add(tName);
+        const t = ensureTool(tName);
+        const day = dailyMap.get(row.event_date);
+        const count = Number(row.total_count) || 0;
+
+        if (row.event_name === "page_view") {
+          t.allVisitorPageViews += count;
+          totalAllVisitorPageViews += count;
+          if (day) day.allVisitorPageViews += count;
+        } else {
+          totalAllVisitorClicks += count;
+          if (day) day.allVisitorClicks += count;
+
+          if (row.event_name === "cta_click") {
+            t.allVisitorCtaClicks += count;
+            totalAllVisitorCtaClicks += count;
+            if (day) day.ctaClicks += count;
+          } else if (row.event_name === "form_submitted") {
+            allVisitorConversions += count;
+            if (day) day.conversions += count;
+          } else if (
+            row.event_name === "button_click" ||
+            row.event_name === "tab_switch" ||
+            row.event_name === "book_action"
+          ) {
+            t.allVisitorButtonClicks += count;
+          }
+
+          // Populate all-visitor clicked element leaderboard
+          totalElementClicks += count;
+          const elKey = `${tName}::${row.element_id}`;
+          const existing = elementMap.get(elKey);
+          if (existing) {
+            existing.clicks += count;
+            existing.days.add(row.event_date);
+            if (!existing.elementLabel && row.element_label) {
+              existing.elementLabel = row.element_label;
+            }
+          } else {
+            elementMap.set(elKey, {
+              elementId: row.element_id,
+              elementLabel: row.element_label || row.element_id,
+              toolName: tName,
+              pagePath: row.page_path,
+              clicks: count,
+              days: new Set([row.event_date]),
+            });
+          }
+        }
+      }
+    }
+
+    // Aggregate opt-in consented events for movement flows, devices, referrers & attribution
     for (const ev of events) {
       const tName = ev.tool_name || "other";
       availableToolsSet.add(tName);
@@ -307,12 +408,16 @@ export async function GET(req: NextRequest) {
       } else if (ev.event_name === "cta_click") {
         t.ctaClicks += 1;
         totalCtaClicks += 1;
-        if (day) day.ctaClicks += 1;
-      } else if (ev.event_name === "button_click" || ev.event_name === "tab_switch" || ev.event_name === "book_action") {
+        if (!elementCountsTableReady && day) day.ctaClicks += 1;
+      } else if (
+        ev.event_name === "button_click" ||
+        ev.event_name === "tab_switch" ||
+        ev.event_name === "book_action"
+      ) {
         t.buttonClicks += 1;
       } else if (ev.event_name === "form_submitted") {
-        contactConversions += 1;
-        if (day) day.conversions += 1;
+        consentedConversions += 1;
+        if (!elementCountsTableReady && day) day.conversions += 1;
         const src = ev.element_label || "direct_contact";
         const key = `${src}::${ev.prev_element_id || ""}`;
         const existing = conversionMap.get(key);
@@ -327,8 +432,8 @@ export async function GET(req: NextRequest) {
         }
       }
 
-      // Count non-pageview element interactions for leaderboard
-      if (ev.event_name !== "page_view" && ev.element_id) {
+      // Fallback to consented events only when new aggregate table is not ready yet
+      if (!elementCountsTableReady && ev.event_name !== "page_view" && ev.element_id) {
         totalElementClicks += 1;
         const elKey = `${tName}::${ev.element_id}`;
         const existing = elementMap.get(elKey);
@@ -348,7 +453,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // Build sequential post-tool / next-click transition matrix
+    // Build sequential post-tool / next-click transition matrix (opt-in flows only)
     const flows = new Map<string, AnalyticsEventRow[]>();
     for (const ev of journeyEvents) {
       let arr = flows.get(ev.flow_id);
@@ -382,7 +487,6 @@ export async function GET(req: NextRequest) {
         const currTool = curr.tool_name || "other";
         const currEl = curr.element_id || curr.event_name;
 
-        // Skip redundant page_load -> page_load if same page
         if (
           curr.event_name === "page_view" &&
           next.event_name === "page_view" &&
@@ -436,7 +540,16 @@ export async function GET(req: NextRequest) {
 
     const toolBreakdown = Array.from(toolMap.values()).sort(
       (a, b) =>
-        b.serverScans + b.totalInteractions - (a.serverScans + a.totalInteractions)
+        b.serverScans +
+        b.allVisitorPageViews +
+        b.allVisitorCtaClicks +
+        b.allVisitorButtonClicks +
+        b.totalInteractions -
+        (a.serverScans +
+          a.allVisitorPageViews +
+          a.allVisitorCtaClicks +
+          a.allVisitorButtonClicks +
+          a.totalInteractions)
     );
 
     const nextClickTransitions = Array.from(transitionMap.values())
@@ -460,13 +573,26 @@ export async function GET(req: NextRequest) {
         adminEmail: admin.email,
         generatedAt: new Date().toISOString(),
         truncated: events.length >= 50000,
+        elementCountsTableReady,
       },
       kpis: {
         totalServerScans,
+        totalAllVisitorClicks: elementCountsTableReady
+          ? totalAllVisitorClicks
+          : totalElementClicks,
+        totalAllVisitorPageViews: elementCountsTableReady
+          ? totalAllVisitorPageViews
+          : events.filter((e) => e.event_name === "page_view").length,
+        totalAllVisitorCtaClicks: elementCountsTableReady
+          ? totalAllVisitorCtaClicks
+          : totalCtaClicks,
         totalConsentedEvents: events.length,
         uniqueFlows: flowIds.size,
         totalCtaClicks,
-        contactConversions,
+        contactConversions: elementCountsTableReady
+          ? allVisitorConversions
+          : consentedConversions,
+        consentedConversions,
         topElement: topElement
           ? {
               elementId: topElement.elementId,

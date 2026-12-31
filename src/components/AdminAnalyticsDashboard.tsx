@@ -34,18 +34,25 @@ interface SummaryPayload {
     adminEmail: string;
     generatedAt: string;
     truncated: boolean;
+    elementCountsTableReady: boolean;
   };
   kpis: {
     totalServerScans: number;
+    totalAllVisitorClicks: number;
+    totalAllVisitorPageViews: number;
+    totalAllVisitorCtaClicks: number;
     totalConsentedEvents: number;
     uniqueFlows: number;
     totalCtaClicks: number;
     contactConversions: number;
+    consentedConversions: number;
     topElement: { elementId: string; label: string; clicks: number } | null;
   };
   dailySeries: Array<{
     date: string;
     serverScans: number;
+    allVisitorClicks: number;
+    allVisitorPageViews: number;
     consentedEvents: number;
     consentedScans: number;
     ctaClicks: number;
@@ -55,6 +62,9 @@ interface SummaryPayload {
     toolName: string;
     serverScans: number;
     serverErrors: number;
+    allVisitorPageViews: number;
+    allVisitorCtaClicks: number;
+    allVisitorButtonClicks: number;
     consentedPageViews: number;
     consentedScans: number;
     ctaClicks: number;
@@ -187,13 +197,22 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
   const handleExportCsv = () => {
     if (!data) return;
     const rows = [
-      ["Date", "Server Scans (All Users)", "Consented Events", "Consented Scans", "CTA Clicks", "Contact Conversions"],
+      [
+        "Date",
+        "Server Scans (All Visitors)",
+        "All-Visitor Clicks (Cookieless)",
+        "All-Visitor Page Views (Cookieless)",
+        "CTA Clicks",
+        "Opt-In Flow Events",
+        "Contact Conversions",
+      ],
       ...data.dailySeries.map((d) => [
         d.date,
         String(d.serverScans),
-        String(d.consentedEvents),
-        String(d.consentedScans),
+        String(d.allVisitorClicks),
+        String(d.allVisitorPageViews),
         String(d.ctaClicks),
+        String(d.consentedEvents),
         String(d.conversions),
       ]),
     ];
@@ -222,7 +241,12 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
 
   const maxDailyValue = Math.max(
     1,
-    ...(data?.dailySeries.map((d) => Math.max(d.serverScans, d.consentedEvents)) || [1])
+    ...(data?.dailySeries.map((d) =>
+      Math.max(
+        d.serverScans,
+        data.meta.elementCountsTableReady ? d.allVisitorClicks : d.consentedEvents
+      )
+    ) || [1])
   );
 
   return (
@@ -243,7 +267,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
               </span>
             </div>
             <p className="text-xs text-foreground/65">
-              Signed in as <strong>{adminEmail}</strong> • Zero PII • Europe/London timezone
+              Signed in as <strong>{adminEmail}</strong> • Zero PII • Best-of-Both-Worlds UK PECR Split • Europe/London
             </p>
           </div>
         </div>
@@ -344,6 +368,17 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
         </div>
       </GlassContainer>
 
+      {data && !data.meta.elementCountsTableReady && (
+        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>
+            <strong>SQL migration pending:</strong> Run the new{" "}
+            <code className="font-mono">analytics_daily_element_counts</code> SQL block from{" "}
+            <code className="font-mono">docs/analytics_admin_supabase_plan.md</code> in your Supabase SQL Editor to activate 100%-visitor cookieless button counts. Showing opt-in consented events in the meantime.
+          </span>
+        </div>
+      )}
+
       {error && (
         <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-sm flex items-start gap-2.5">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
@@ -368,33 +403,37 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
             {data ? data.kpis.totalServerScans.toLocaleString("en-GB") : "—"}
           </p>
           <p className="text-[11px] text-foreground/60">
-            Cookieless ground truth (all visitors)
+            Cookieless API ground truth (all visitors)
           </p>
         </GlassContainer>
 
         <GlassContainer className="space-y-1.5 border border-black/10 dark:border-white/10">
           <div className="flex items-center justify-between text-xs font-semibold text-foreground/65">
-            <span>Consented Events</span>
+            <span>All-Visitor Clicks &amp; CTAs</span>
             <MousePointerClick className="w-4 h-4 text-[#2563eb] dark:text-[#b52bff]" />
           </div>
           <p className="text-3xl font-extrabold">
-            {data ? data.kpis.totalConsentedEvents.toLocaleString("en-GB") : "—"}
+            {data ? data.kpis.totalAllVisitorClicks.toLocaleString("en-GB") : "—"}
           </p>
           <p className="text-[11px] text-foreground/60">
-            {data ? `${data.kpis.totalCtaClicks.toLocaleString("en-GB")} CTA clicks recorded` : "Opt-in PECR telemetry"}
+            {data
+              ? `${data.kpis.totalAllVisitorCtaClicks.toLocaleString("en-GB")} CTAs • ${data.kpis.totalAllVisitorPageViews.toLocaleString("en-GB")} page views`
+              : "Cookieless aggregate (no cookies/IDs)"}
           </p>
         </GlassContainer>
 
         <GlassContainer className="space-y-1.5 border border-black/10 dark:border-white/10">
           <div className="flex items-center justify-between text-xs font-semibold text-foreground/65">
-            <span>Unique Tab Flows</span>
+            <span>Opt-In Movement Flows</span>
             <Users className="w-4 h-4 text-emerald-500" />
           </div>
           <p className="text-3xl font-extrabold">
             {data ? data.kpis.uniqueFlows.toLocaleString("en-GB") : "—"}
           </p>
           <p className="text-[11px] text-foreground/60 truncate">
-            Top click: {data?.kpis.topElement ? `${data.kpis.topElement.elementId} (${data.kpis.topElement.clicks})` : "No clicks yet"}
+            {data
+              ? `${data.kpis.totalConsentedEvents.toLocaleString("en-GB")} consented events • Top: ${data.kpis.topElement ? `${data.kpis.topElement.elementId} (${data.kpis.topElement.clicks})` : "—"}`
+              : "Enables Next-Click journeys"}
           </p>
         </GlassContainer>
 
@@ -407,7 +446,9 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
             {data ? data.kpis.contactConversions.toLocaleString("en-GB") : "—"}
           </p>
           <p className="text-[11px] text-foreground/60">
-            Enquiries submitted by opted-in flows
+            {data
+              ? `All visitors (${data.kpis.consentedConversions} opted-in attributed)`
+              : "Enquiries submitted"}
           </p>
         </GlassContainer>
       </section>
@@ -428,7 +469,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-sm bg-purple-500/80 dark:bg-[#b52bff]" />
-              Consented Events
+              {data?.meta.elementCountsTableReady ? "All-Visitor Clicks" : "Consented Events"}
             </span>
           </div>
         </div>
@@ -438,8 +479,11 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
             <div className="w-full overflow-x-auto">
               <div className="min-w-[520px] h-52 flex items-end gap-1.5 px-2 pt-6 pb-2 border-b border-black/10 dark:border-white/10">
                 {data.dailySeries.map((day, idx) => {
+                  const clickMetric = data.meta.elementCountsTableReady
+                    ? day.allVisitorClicks
+                    : day.consentedEvents;
                   const serverHeight = Math.round((day.serverScans / maxDailyValue) * 100);
-                  const eventHeight = Math.round((day.consentedEvents / maxDailyValue) * 100);
+                  const clickHeight = Math.round((clickMetric / maxDailyValue) * 100);
                   const isHovered = hoveredDay === idx;
                   return (
                     <div
@@ -459,7 +503,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
                           className={`w-1/2 rounded-t transition-all ${
                             isHovered ? "bg-purple-600 dark:bg-[#b52bff]" : "bg-purple-500/75 dark:bg-[#b52bff]/70"
                           }`}
-                          style={{ height: `${Math.max(day.consentedEvents > 0 ? 4 : 0, eventHeight)}%` }}
+                          style={{ height: `${Math.max(clickMetric > 0 ? 4 : 0, clickHeight)}%` }}
                         />
                       </div>
                       <span className="text-[9px] text-foreground/55 truncate max-w-full">
@@ -477,8 +521,10 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
               <div className="text-xs px-3 py-2 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex flex-wrap gap-4">
                 <strong>{data.dailySeries[hoveredDay].date}</strong>
                 <span>Server Scans: <strong>{data.dailySeries[hoveredDay].serverScans}</strong></span>
-                <span>Consented Events: <strong>{data.dailySeries[hoveredDay].consentedEvents}</strong></span>
+                <span>All-Visitor Clicks: <strong>{data.dailySeries[hoveredDay].allVisitorClicks}</strong></span>
+                <span>Page Views: <strong>{data.dailySeries[hoveredDay].allVisitorPageViews}</strong></span>
                 <span>CTA Clicks: <strong>{data.dailySeries[hoveredDay].ctaClicks}</strong></span>
+                <span>Opt-In Events: <strong>{data.dailySeries[hoveredDay].consentedEvents}</strong></span>
                 <span>Conversions: <strong>{data.dailySeries[hoveredDay].conversions}</strong></span>
               </div>
             )}
@@ -495,7 +541,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
         <div>
           <h2 className="text-lg font-bold">Usage Breakdown by Tool &amp; Page</h2>
           <p className="text-xs text-foreground/65">
-            Compare cookieless server runs against consented pageviews, client scans, and CTA clicks.
+            All-visitor cookieless totals (zero cookies/IDs) alongside opt-in flow telemetry (*).
           </p>
         </div>
 
@@ -505,11 +551,11 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
               <tr className="bg-black/5 dark:bg-white/5 border-b border-black/10 dark:border-white/10 text-xs uppercase tracking-wider text-foreground/70">
                 <th className="py-3 px-4 font-semibold">Tool / Section</th>
                 <th className="py-3 px-4 font-semibold text-right">Server Scans</th>
-                <th className="py-3 px-4 font-semibold text-right">Server Errors</th>
-                <th className="py-3 px-4 font-semibold text-right">Page Views*</th>
-                <th className="py-3 px-4 font-semibold text-right">Client Scans*</th>
-                <th className="py-3 px-4 font-semibold text-right">CTA Clicks*</th>
-                <th className="py-3 px-4 font-semibold text-right">Other Clicks*</th>
+                <th className="py-3 px-4 font-semibold text-right">Page Views</th>
+                <th className="py-3 px-4 font-semibold text-right">CTA Clicks</th>
+                <th className="py-3 px-4 font-semibold text-right">Button / Tab Clicks</th>
+                <th className="py-3 px-4 font-semibold text-right">Opt-In Scans*</th>
+                <th className="py-3 px-4 font-semibold text-right">Opt-In Events*</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-black/10 dark:divide-white/10">
@@ -520,11 +566,17 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
                     <td className="py-3 px-4 text-right font-bold text-[#1e3a8a] dark:text-[#00f0ff]">
                       {row.serverScans}
                     </td>
-                    <td className="py-3 px-4 text-right text-foreground/70">{row.serverErrors}</td>
-                    <td className="py-3 px-4 text-right">{row.consentedPageViews}</td>
-                    <td className="py-3 px-4 text-right">{row.consentedScans}</td>
-                    <td className="py-3 px-4 text-right font-semibold">{row.ctaClicks}</td>
-                    <td className="py-3 px-4 text-right text-foreground/75">{row.buttonClicks}</td>
+                    <td className="py-3 px-4 text-right">
+                      {data.meta.elementCountsTableReady ? row.allVisitorPageViews : row.consentedPageViews}
+                    </td>
+                    <td className="py-3 px-4 text-right font-semibold">
+                      {data.meta.elementCountsTableReady ? row.allVisitorCtaClicks : row.ctaClicks}
+                    </td>
+                    <td className="py-3 px-4 text-right text-foreground/75">
+                      {data.meta.elementCountsTableReady ? row.allVisitorButtonClicks : row.buttonClicks}
+                    </td>
+                    <td className="py-3 px-4 text-right text-foreground/75">{row.consentedScans}</td>
+                    <td className="py-3 px-4 text-right text-foreground/75">{row.totalInteractions}</td>
                   </tr>
                 ))
               ) : (
@@ -538,7 +590,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
           </table>
         </div>
         <p className="text-[11px] text-foreground/55">
-          * Opt-in metrics collected only from visitors who granted Analytics consent under UK PECR.
+          * Opt-in metrics collected only from visitors who granted Analytics consent under UK PECR. Unmarked columns are cookieless aggregate totals across 100% of visitors.
         </p>
       </GlassContainer>
 
@@ -548,7 +600,9 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
           <div>
             <h2 className="text-lg font-bold">Clicked Element Leaderboard</h2>
             <p className="text-xs text-foreground/65">
-              Every tracked button, tab, and CTA clicked within the selected period.
+              {data?.meta.elementCountsTableReady
+                ? "Cookieless aggregate counts across 100% of visitors (no cookies, no IP/PII, no session IDs)."
+                : "Opt-in consented click counts (run the new SQL migration to include 100% of visitors)."}
             </p>
           </div>
           <div className="relative w-full sm:w-64">
@@ -605,7 +659,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
       <GlassContainer className="space-y-4 border border-black/10 dark:border-white/10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold">Post-Tool Movement (&ldquo;Next Click&rdquo; Flows)</h2>
+            <h2 className="text-lg font-bold">Post-Tool Movement (&ldquo;Next Click&rdquo; Flows — Opt-In Only)</h2>
             <p className="text-xs text-foreground/65">
               See which buttons and pages opted-in visitors clicked immediately after interacting with a tool.
             </p>
@@ -678,7 +732,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
         <GlassContainer className="space-y-3 border border-black/10 dark:border-white/10">
           <h3 className="text-base font-bold flex items-center gap-2">
             <Send className="w-4 h-4 text-amber-500" />
-            Conversion Attribution
+            Opt-In Conversion Attribution
           </h3>
           {data && data.conversionAttribution.length > 0 ? (
             <ul className="space-y-2 text-xs">
@@ -697,7 +751,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
         <GlassContainer className="space-y-3 border border-black/10 dark:border-white/10">
           <h3 className="text-base font-bold flex items-center gap-2">
             <Monitor className="w-4 h-4 text-[#2563eb] dark:text-[#00f0ff]" />
-            Device Classes
+            Device Classes (Opt-In)
           </h3>
           {data && data.devices.length > 0 ? (
             <ul className="space-y-2 text-xs">
@@ -716,7 +770,7 @@ export function AdminAnalyticsDashboard({ adminEmail }: { adminEmail: string }) 
         <GlassContainer className="space-y-3 border border-black/10 dark:border-white/10">
           <h3 className="text-base font-bold flex items-center gap-2">
             <Globe2 className="w-4 h-4 text-emerald-500" />
-            Top Referrer Domains
+            Top Referrer Domains (Opt-In)
           </h3>
           {data && data.referrers.length > 0 ? (
             <ul className="space-y-2 text-xs">

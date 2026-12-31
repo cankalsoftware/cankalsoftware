@@ -187,7 +187,7 @@ export function CookieConsentBanner() {
                   <div className="flex items-center justify-between p-3 rounded-xl bg-black/5 dark:bg-white/5 text-xs">
                     <div className="space-y-0.5 pr-2">
                       <span className="font-bold text-foreground block">Website &amp; Tool Usage Analytics (First-Party &amp; GA4)</span>
-                      <span className="text-[11px] text-muted-foreground">Helps us understand which free tools and buttons are used and how visitors move between pages, using anonymised non-personal identifiers only. Never collects names, emails, or scanned contents.</span>
+                      <span className="text-[11px] text-muted-foreground">Enables anonymised per-tab navigation &amp; movement flows (plus Google Analytics 4) so we can see how visitors move between tools. Strictly anonymous, cookieless daily click totals (no cookies, no device storage, no IP or session IDs) are recorded separately without personal data.</span>
                     </div>
                     <input
                       type="checkbox"

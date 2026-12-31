@@ -18,6 +18,8 @@ export interface TrackEventInput {
   pagePath?: string;
   experimentId?: string;
   variant?: string;
+  /** Set true when seeding a consented flow for an event already counted in aggregate mode. */
+  skipAggregate?: boolean;
 }
 
 const CONSENT_STORAGE_KEY = "cankal_cookie_consent_v2";
@@ -144,60 +146,7 @@ function getOrAdvanceFlow(eventName: AnalyticsEventName, elementId?: string) {
   return { flowId, stepIndex, prevEventName, prevElementId };
 }
 
-/**
- * Unified first-party + GA4 event tracker.
- * Strictly gated behind UK PECR Analytics consent and excluded from /admin and /book/companion.
- * Never pass names, emails, raw URLs/domains, or user-typed text into this helper.
- */
-export function trackEvent(input: TrackEventInput): void {
-  if (typeof window === "undefined") return;
-
-  const rawPath = input.pagePath || window.location.pathname;
-  const cleanPath = (rawPath.split("?")[0]?.split("#")[0] || "/").slice(0, 160);
-
-  if (isPrivatePath(cleanPath)) return;
-
-  if (!hasAnalyticsConsent()) {
-    clearAnalyticsFlowState();
-    return;
-  }
-
-  const toolName = (input.toolName || resolveToolName(cleanPath)).slice(0, 64);
-  const elementId = input.elementId?.trim().slice(0, 80) || undefined;
-  const elementLabel = input.elementLabel?.trim().slice(0, 80) || undefined;
-
-  let flowData: {
-    flowId: string;
-    stepIndex: number;
-    prevEventName: string | null;
-    prevElementId: string | null;
-  };
-
-  try {
-    flowData = getOrAdvanceFlow(input.eventName, elementId);
-  } catch {
-    return;
-  }
-
-  const payload = {
-    flow_id: flowData.flowId,
-    step_index: flowData.stepIndex,
-    page_path: cleanPath,
-    event_name: input.eventName,
-    tool_name: toolName,
-    element_id: elementId || null,
-    element_label: elementLabel || null,
-    prev_event_name: flowData.prevEventName,
-    prev_element_id: flowData.prevElementId,
-    referrer_domain: getReferrerDomain(),
-    device_class: getDeviceClass(),
-    experiment_id: input.experimentId?.slice(0, 64) || null,
-    variant: input.variant?.slice(0, 32) || null,
-  };
-
-  const jsonBody = JSON.stringify(payload);
-
-  // Send non-blocking beacon to same-origin collector
+function sendBeaconOrFetch(jsonBody: string): void {
   try {
     if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
       const blob = new Blob([jsonBody], { type: "application/json" });
@@ -221,6 +170,79 @@ export function trackEvent(input: TrackEventInput): void {
   } catch {
     // Analytics must never interrupt UX
   }
+}
+
+/**
+ * Best-of-Both-Worlds first-party + GA4 event tracker:
+ * - Without Analytics consent: sends ONLY a cookieless, zero-ID daily aggregate count
+ *   (no cookies, no sessionStorage, no IP/PII, no GA4).
+ * - With Analytics consent: also records an ephemeral per-tab movement flow
+ *   (sessionStorage flow_id + step_index) and mirrors to GA4.
+ * Always excluded from /admin and /book/companion.
+ */
+export function trackEvent(input: TrackEventInput): void {
+  if (typeof window === "undefined") return;
+
+  const rawPath = input.pagePath || window.location.pathname;
+  const cleanPath = (rawPath.split("?")[0]?.split("#")[0] || "/").slice(0, 160);
+
+  if (isPrivatePath(cleanPath)) return;
+
+  const toolName = (input.toolName || resolveToolName(cleanPath)).slice(0, 64);
+  const elementId = (input.elementId?.trim() || input.eventName).slice(0, 80);
+  const elementLabel = input.elementLabel?.trim().slice(0, 80) || "";
+
+  // Branch A: No Analytics consent -> cookieless anonymous aggregate count only
+  if (!hasAnalyticsConsent()) {
+    clearAnalyticsFlowState();
+    if (input.skipAggregate) return;
+
+    sendBeaconOrFetch(
+      JSON.stringify({
+        mode: "aggregate",
+        page_path: cleanPath,
+        event_name: input.eventName,
+        tool_name: toolName,
+        element_id: elementId,
+        element_label: elementLabel,
+      })
+    );
+    return;
+  }
+
+  // Branch B: Consented -> aggregate count (unless skipped) + per-tab movement flow + GA4
+  let flowData: {
+    flowId: string;
+    stepIndex: number;
+    prevEventName: string | null;
+    prevElementId: string | null;
+  };
+
+  try {
+    flowData = getOrAdvanceFlow(input.eventName, elementId);
+  } catch {
+    return;
+  }
+
+  const payload = {
+    mode: "consented",
+    skip_aggregate: Boolean(input.skipAggregate),
+    flow_id: flowData.flowId,
+    step_index: flowData.stepIndex,
+    page_path: cleanPath,
+    event_name: input.eventName,
+    tool_name: toolName,
+    element_id: elementId,
+    element_label: elementLabel || null,
+    prev_event_name: flowData.prevEventName,
+    prev_element_id: flowData.prevElementId,
+    referrer_domain: getReferrerDomain(),
+    device_class: getDeviceClass(),
+    experiment_id: input.experimentId?.slice(0, 64) || null,
+    variant: input.variant?.slice(0, 32) || null,
+  };
+
+  sendBeaconOrFetch(JSON.stringify(payload));
 
   // Mirror custom event to GA4 in parallel
   try {
@@ -228,7 +250,7 @@ export function trackEvent(input: TrackEventInput): void {
       window.gtag("event", input.eventName, {
         tool_name: toolName,
         element_id: elementId,
-        element_label: elementLabel,
+        element_label: elementLabel || undefined,
         page_path: cleanPath,
       });
     }

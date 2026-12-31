@@ -161,9 +161,81 @@ $$;
 revoke all on function public.increment_daily_tool_count(text, text) from public, anon, authenticated;
 grant execute on function public.increment_daily_tool_count(text, text) to service_role;
 
+-- 2b. Best-of-Both-Worlds Split: Strictly cookieless daily element/button aggregate counts
+-- NO cookies, NO localStorage/sessionStorage, NO IP/PII, NO session or flow IDs
+create table if not exists public.analytics_daily_element_counts (
+  event_date    date not null default (now() at time zone 'Europe/London')::date,
+  tool_name     text not null check (char_length(tool_name) <= 64),
+  page_path     text not null check (char_length(page_path) <= 160),
+  event_name    text not null check (
+    event_name in (
+      'page_view',
+      'tool_scan_started',
+      'tool_scan_completed',
+      'button_click',
+      'tab_switch',
+      'cta_click',
+      'book_action',
+      'form_submitted'
+    )
+  ),
+  element_id    text not null check (char_length(element_id) <= 80),
+  element_label text not null default '' check (char_length(element_label) <= 80),
+  total_count   integer not null default 0 check (total_count >= 0),
+  primary key (event_date, tool_name, page_path, event_name, element_id)
+);
+
+create index if not exists idx_analytics_daily_el_date_tool
+  on public.analytics_daily_element_counts (event_date desc, tool_name, event_name);
+
+create or replace function public.increment_daily_element_count(
+  p_tool_name     text,
+  p_page_path     text,
+  p_event_name    text,
+  p_element_id    text,
+  p_element_label text default ''
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.analytics_daily_element_counts (
+    event_date,
+    tool_name,
+    page_path,
+    event_name,
+    element_id,
+    element_label,
+    total_count
+  )
+  values (
+    (now() at time zone 'Europe/London')::date,
+    coalesce(nullif(left(trim(p_tool_name), 64), ''), 'other'),
+    coalesce(nullif(left(trim(p_page_path), 160), ''), '/'),
+    p_event_name,
+    coalesce(nullif(left(trim(p_element_id), 80), ''), p_event_name),
+    left(coalesce(trim(p_element_label), ''), 80),
+    1
+  )
+  on conflict (event_date, tool_name, page_path, event_name, element_id)
+  do update set
+    total_count = public.analytics_daily_element_counts.total_count + 1,
+    element_label = case
+      when excluded.element_label <> '' then excluded.element_label
+      else public.analytics_daily_element_counts.element_label
+    end;
+end;
+$$;
+
+revoke all on function public.increment_daily_element_count(text, text, text, text, text) from public, anon, authenticated;
+grant execute on function public.increment_daily_element_count(text, text, text, text, text) to service_role;
+
 -- 3. Strict Row-Level Security (RLS) — ZERO public/anon access
 alter table public.analytics_events enable row level security;
 alter table public.analytics_daily_tool_counts enable row level security;
+alter table public.analytics_daily_element_counts enable row level security;
 
 -- No SELECT/INSERT/UPDATE/DELETE policies granted to anon or public.
 -- All public writes go through server-side Next.js /api/analytics/collect (validated + rate-limited).

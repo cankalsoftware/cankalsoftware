@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Cookie, ShieldCheck, Settings, ArrowRight } from "lucide-react";
 
 export default function CookiePolicyPage() {
-  const lastUpdated = "23 December 2026";
+  const lastUpdated = "31 December 2026";
 
   const cookieInventory = [
     {
@@ -123,8 +123,16 @@ export default function CookiePolicyPage() {
                 B. Performance &amp; Analytics Cookies
               </h3>
               <p className="text-xs md:text-sm text-muted-foreground">
-                With your explicit opt-in consent under UK PECR and Google Consent Mode v2, we use first-party anonymised tool &amp; on-page navigation analytics (hosted in Europe — London, UK) alongside Google Analytics 4 to understand which free tools and buttons are used and how visitors navigate between pages. All data is collected in an aggregated, non-personal format without storing names, email addresses, IP addresses, or scanned contents.
+                We operate a privacy-first two-tier analytics model hosted in Europe (London, UK):
               </p>
+              <ul className="list-disc pl-5 text-xs md:text-sm text-muted-foreground space-y-1.5">
+                <li>
+                  <strong>Cookieless Aggregate Daily Counts (No Cookies / No Browser Storage):</strong> Anonymous daily totals of tool runs, page views, and button clicks (date + tool + button ID &rarr; +1). These touch zero browser storage and never store IP addresses, session IDs, or personal data.
+                </li>
+                <li>
+                  <strong>Opt-In On-Page Movement &amp; GA4 Analytics (Consent Required):</strong> Activated only when you opt into Analytics under UK PECR and Google Consent Mode v2, using temporary per-tab <code className="font-mono">sessionStorage</code> (<code className="font-mono">cankal_analytics_flow_id</code>) and Google Analytics 4 to understand sequential tool-to-page navigation without storing names, emails, IP addresses, or scanned contents.
+                </li>
+              </ul>
             </div>
 
             <div className="p-5 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 space-y-2">

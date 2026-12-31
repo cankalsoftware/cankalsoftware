@@ -31,10 +31,12 @@ const BOT_UA_REGEX =
 
 const MAX_BODY_BYTES = 2048;
 
-// Lightweight in-memory burst rate limiter per flow_id (max 60 events / min)
+// Lightweight in-memory burst rate limiter:
+// - consented mode: max 60 events / min per flow_id
+// - aggregate mode: max 300 events / min per (tool_name, event_name, element_id) — zero IP tracking
 const flowBuckets = new Map<string, { count: number; resetAt: number }>();
 
-function isRateLimited(flowId: string): boolean {
+function isRateLimited(bucketKey: string, limit = 60): boolean {
   const now = Date.now();
   // Periodic pruning so memory stays bounded
   if (flowBuckets.size > 5000) {
@@ -43,14 +45,14 @@ function isRateLimited(flowId: string): boolean {
     }
   }
 
-  const current = flowBuckets.get(flowId);
+  const current = flowBuckets.get(bucketKey);
   if (!current || now > current.resetAt) {
-    flowBuckets.set(flowId, { count: 1, resetAt: now + 60_000 });
+    flowBuckets.set(bucketKey, { count: 1, resetAt: now + 60_000 });
     return false;
   }
 
   current.count += 1;
-  return current.count > 60;
+  return current.count > limit;
 }
 
 function isOriginAllowed(req: NextRequest): boolean {
@@ -145,21 +147,6 @@ export async function POST(req: NextRequest) {
       return emptyResponse(400);
     }
 
-    const flowId = typeof body.flow_id === "string" ? body.flow_id.trim() : "";
-    if (!UUID_REGEX.test(flowId)) {
-      return emptyResponse(400);
-    }
-
-    if (isRateLimited(flowId)) {
-      return emptyResponse(429);
-    }
-
-    const stepIndexRaw = Number(body.step_index);
-    const stepIndex =
-      Number.isInteger(stepIndexRaw) && stepIndexRaw >= 1 && stepIndexRaw <= 1000
-        ? stepIndexRaw
-        : 1;
-
     const pagePath = sanitizePath(body.page_path);
     if (!pagePath) {
       return emptyResponse(204);
@@ -171,6 +158,58 @@ export async function POST(req: NextRequest) {
       return emptyResponse(400);
     }
 
+    const mode = body.mode === "aggregate" ? "aggregate" : "consented";
+    const toolName = sanitizeText(body.tool_name, 64) || "other";
+    const elementId = sanitizeText(body.element_id, 80) || eventName;
+    const elementLabel = sanitizeText(body.element_label, 80) || "";
+    const skipAggregate = body.skip_aggregate === true;
+
+    const supabase = createSupabaseAdminClient();
+    if (!supabase) {
+      // Gracefully accept without error if Supabase credentials aren't configured yet
+      return emptyResponse(204);
+    }
+
+    // Track 1: Strictly cookieless aggregate count (all visitors, zero IDs, zero IP/PII)
+    const incrementAggregate = async () => {
+      try {
+        await supabase.rpc("increment_daily_element_count", {
+          p_tool_name: toolName,
+          p_page_path: pagePath,
+          p_event_name: eventName,
+          p_element_id: elementId,
+          p_element_label: elementLabel,
+        });
+      } catch {
+        // Non-fatal if analytics_daily_element_counts migration has not been run yet
+      }
+    };
+
+    if (mode === "aggregate") {
+      const aggKey = `agg:${toolName}:${eventName}:${elementId}`;
+      if (isRateLimited(aggKey, 300)) {
+        return emptyResponse(429);
+      }
+      await incrementAggregate();
+      return emptyResponse(204);
+    }
+
+    // Track 2: Consented full movement flow (requires valid ephemeral per-tab flow_id)
+    const flowId = typeof body.flow_id === "string" ? body.flow_id.trim() : "";
+    if (!UUID_REGEX.test(flowId)) {
+      return emptyResponse(400);
+    }
+
+    if (isRateLimited(`flow:${flowId}`, 60)) {
+      return emptyResponse(429);
+    }
+
+    const stepIndexRaw = Number(body.step_index);
+    const stepIndex =
+      Number.isInteger(stepIndexRaw) && stepIndexRaw >= 1 && stepIndexRaw <= 1000
+        ? stepIndexRaw
+        : 1;
+
     const deviceClassRaw =
       typeof body.device_class === "string"
         ? body.device_class.trim().toLowerCase()
@@ -180,27 +219,24 @@ export async function POST(req: NextRequest) {
         ? deviceClassRaw
         : null;
 
-    const supabase = createSupabaseAdminClient();
-    if (!supabase) {
-      // Gracefully accept without error if Supabase credentials aren't configured yet
-      return emptyResponse(204);
-    }
-
-    await supabase.from("analytics_events").insert({
-      flow_id: flowId,
-      step_index: stepIndex,
-      page_path: pagePath,
-      event_name: eventName,
-      tool_name: sanitizeText(body.tool_name, 64),
-      element_id: sanitizeText(body.element_id, 80),
-      element_label: sanitizeText(body.element_label, 80),
-      prev_event_name: sanitizeText(body.prev_event_name, 40),
-      prev_element_id: sanitizeText(body.prev_element_id, 80),
-      referrer_domain: sanitizeReferrerDomain(body.referrer_domain),
-      device_class: deviceClass,
-      experiment_id: sanitizeText(body.experiment_id, 64),
-      variant: sanitizeText(body.variant, 32),
-    });
+    await Promise.all([
+      skipAggregate ? Promise.resolve() : incrementAggregate(),
+      supabase.from("analytics_events").insert({
+        flow_id: flowId,
+        step_index: stepIndex,
+        page_path: pagePath,
+        event_name: eventName,
+        tool_name: toolName,
+        element_id: elementId,
+        element_label: elementLabel || null,
+        prev_event_name: sanitizeText(body.prev_event_name, 40),
+        prev_element_id: sanitizeText(body.prev_element_id, 80),
+        referrer_domain: sanitizeReferrerDomain(body.referrer_domain),
+        device_class: deviceClass,
+        experiment_id: sanitizeText(body.experiment_id, 64),
+        variant: sanitizeText(body.variant, 32),
+      }),
+    ]);
 
     return emptyResponse(204);
   } catch {

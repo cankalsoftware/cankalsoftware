@@ -12,14 +12,21 @@ import {
 
 export function PageViewTracker() {
   const pathname = usePathname() || "/";
-  const lastTrackedPathRef = useRef<string | null>(null);
+  const lastAggregatePathRef = useRef<string | null>(null);
+  const lastConsentedPathRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (isPrivatePath(pathname)) return;
-    if (!hasAnalyticsConsent()) return;
-    if (lastTrackedPathRef.current === pathname) return;
+    if (lastAggregatePathRef.current === pathname) return;
 
-    lastTrackedPathRef.current = pathname;
+    const consented = hasAnalyticsConsent();
+    lastAggregatePathRef.current = pathname;
+    if (consented) {
+      lastConsentedPathRef.current = pathname;
+    }
+
+    // Without consent: sends strictly cookieless aggregate page_view only.
+    // With consent: sends aggregate count + consented tab flow event + GA4.
     trackEvent({
       eventName: "page_view",
       pagePath: pathname,
@@ -36,21 +43,23 @@ export function PageViewTracker() {
 
       if (!granted) {
         clearAnalyticsFlowState();
-        lastTrackedPathRef.current = null;
+        lastConsentedPathRef.current = null;
         return;
       }
 
       const currentPath = window.location.pathname || "/";
       if (isPrivatePath(currentPath)) return;
-      if (lastTrackedPathRef.current === currentPath) return;
+      if (lastConsentedPathRef.current === currentPath) return;
 
-      lastTrackedPathRef.current = currentPath;
+      lastConsentedPathRef.current = currentPath;
+      // Seed the opted-in journey flow without double-counting the aggregate page_view
       trackEvent({
         eventName: "page_view",
         pagePath: currentPath,
         toolName: resolveToolName(currentPath),
         elementId: "page_load_after_consent",
         elementLabel: currentPath,
+        skipAggregate: lastAggregatePathRef.current === currentPath,
       });
     };
 
